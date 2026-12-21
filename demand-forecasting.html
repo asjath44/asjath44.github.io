@@ -1,0 +1,150 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HORIZON Demand Forecasting — How much stock will you need tomorrow? | Asjath Ahamed</title><meta name="description" content="Demand forecasting with uncertainty: WAPE 23.93% vs 41.90% seasonal baseline, 79.4% interval coverage, synthetic data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--accent:#34D399;--accent2:#A7F3D0}
+[data-theme=light]{--accent:#047857;--accent2:#065F46}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--accent)} .badge{color:var(--accent)} th{color:var(--accent)!important}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071018}
+[data-theme=light] .btn.primary{color:#fff}
+.bar-fill,.bar{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.choices button[aria-pressed=true],.failure-tabs button[aria-pressed=true]{background:var(--accent);color:#071018;border-color:transparent;font-weight:700}
+[data-theme=light] .choices button[aria-pressed=true]{color:#fff}
+.hero{min-height:82vh}.sig{border:1px solid var(--border);border-radius:28px;padding:28px;min-height:340px;background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.sig .note{font-size:14px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:14px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range]{width:100%;accent-color:var(--accent)}
+.demo-grid select{width:100%;margin-top:6px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(34px,5vw,54px);line-height:1.05;color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.legend span{border:1px solid var(--border);border-radius:14px;padding:10px 14px;background:var(--bg2);color:var(--muted);font-size:14px}.legend b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--bg2);text-align:center;transition:.25s}
+.tile .shape{font-size:44px;line-height:1.2}.tile b{display:block;font-family:Manrope}.tile span{color:var(--muted);font-size:13px}
+.tile.hit{outline:3px solid var(--accent);transform:translateY(-3px)}
+.band{height:26px;border-radius:999px;background:color-mix(in srgb,var(--accent) 25%,transparent);position:relative;margin:18px 0}
+.band i{position:absolute;top:-6px;bottom:-6px;width:6px;border-radius:3px;background:var(--accent2)}
+.plan{margin:0;padding-left:20px}.plan li{margin:10px 0}
+.failgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.failgrid div{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--bg2)}.failgrid b{color:var(--accent);font-family:Manrope}.failgrid p{color:var(--muted);margin:.3em 0}
+@media(max-width:900px){.demo-grid,.failgrid{grid-template-columns:1fr}.sig{min-height:240px}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tablewrap table{min-width:520px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="failure-lab.html">Failure Lab</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> HORIZON · Demand Forecasting</p>
+<h1>How much stock will you <span class="grad">need tomorrow?</span></h1>
+<p class="sub">Order too much and cash sits on shelves. Order too little and the shelf is empty. HORIZON forecasts demand <b>with an honest uncertainty range</b> — not a single confident number.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">Try the replay simulation</a><a class="btn" href="index.html#projects">All 12 projects</a></div>
+<p><span class="badge">L2 RECORDED RESULTS</span><span class="badge">L3 SIMULATION</span><span class="badge">L5 NOT LIVE HERE · PRIVATE CODE</span></p>
+<div class="stats"><div><b>23.93%</b><span>WAPE (model)</span></div><div><b>41.90%</b><span>WAPE (seasonal baseline)</span></div><div><b>−42.9%</b><span>error vs baseline</span></div><div><b>79.4%</b><span>coverage of 80% interval</span></div></div>
+</div>
+<div class="sig" aria-label="Signature visual: a forecast with an uncertainty band"><h3>Signature: forecast + uncertainty band</h3>
+<p class="note">Illustrative shape (L3). The recorded evidence is the WAPE and coverage below — not this drawing.</p>
+<svg viewBox="0 0 520 220" width="100%" role="img" aria-label="Demand line rising into a shaded forecast band">
+<path d="M20 170 L90 150 L150 160 L210 120 L270 130 L330 95" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+<path d="M330 95 L500 45 L500 150 L330 130 Z" fill="var(--accent)" opacity=".22"/>
+<path d="M330 112 L500 95" fill="none" stroke="var(--accent2)" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+<circle cx="330" cy="95" r="7" fill="var(--accent2)"/><text x="330" y="205" fill="currentColor" font-size="15">today → forecast horizon</text></svg>
+<p><b>Point forecast</b> for planning · <b>80% interval</b> for safety stock · <b>coverage checked</b> on held-out data.</p></div>
+</section>
+
+<section class="section"><p class="kicker">Real-world story</p><h2>The Friday shelf problem</h2>
+<p class="lead">A store manager orders on Monday for the weekend. A promotion, a holiday, or plain weekly rhythm can double demand — or halve it. Guessing from last week alone (the seasonal-naive baseline) was wrong by <b>41.90% WAPE</b> on this project's held-out synthetic data.</p>
+<p>WAPE (weighted absolute percentage error) answers: <i>across all products, how far off were we, relative to how much actually sold?</i> Lower is better. The model reached <b>23.93%</b> — a <b>42.9% error reduction</b> versus simply repeating last season. That is on <b>synthetic data (50 series, 3 years)</b>, so it proves the method, not a real store's saving.</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · labelled, never fake-live</p><div class="legend" aria-label="Demo honesty levels">
+<span><b>L2 · Recorded</b> — precomputed results from the project's own evaluation, embedded here.</span>
+<span><b>L3 · Simulation</b> — illustrative in-browser rules to teach the idea; not the model, not a prediction to quote.</span>
+<span><b>L5 · Not live here</b> — the real system runs locally; this page does not run live inference.</span></div><h2>Historical replay — guess, then reveal</h2>
+<p class="lead"><span class="badge">L3 SIMULATION</span> An illustrative replay with invented units, so you can feel the decision. The recorded model evidence is in the graph and evaluation sections (L2). This page runs <b>no live model</b> (L5 — the real system runs locally; code is private and not linked).</p>
+<div class="demo-grid"><div class="card">
+<p><b>Replay week (illustrative):</b> last 4 weeks sold 82, 88, 79, 94 units. A promotion starts this week.</p>
+<label>Your order quantity: <span id="guess-v">95</span> units <input id="guess" type="range" min="50" max="180" value="95"></label>
+<div class="choices"><button id="reveal">Reveal simulated actual</button><button id="replay-reset">Reset</button></div>
+</div><div class="card" aria-live="polite"><p class="kicker">Replay result</p>
+<div class="big" id="replay-big">?</div><p id="replay-text">Make your call first — that is what a manager has to do, before knowing the answer.</p></div></div></section>
+<section class="section"><p class="kicker">Result explanation</p><h2>Three levels</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"><h3>Simple</h3><p>The system studies each product's rhythm — weekly patterns, trend, promotions — and predicts tomorrow's demand as a range: “probably around X, likely between A and B.” Ordering inside that range balances empty shelves against wasted stock.</p></div></section>
+<section class="section"><p class="kicker">Interactive graph · L2 recorded evaluation</p><h2>Beating “same as last week” — and knowing the uncertainty</h2><p class="lead">Recorded held-out results on synthetic data (50 series). WAPE: lower is better. Coverage: an 80% interval should contain the actual about 80% of the time — it contained it 79.4% of the time, so the uncertainty is well calibrated here.</p>
+<div class="card"><div id="chart" role="img" aria-label="Bar chart of recorded evaluation metrics"></div></div>
+<details class="card" open><summary>Chart data as a table (accessible alternative)</summary><div class="tablewrap"><table><thead><tr><th>Method / check</th><th>Metric</th><th>Result</th><th>Data</th></tr></thead><tbody>
+<tr><td>HORIZON model (HistGradientBoosting quantile + conformal)</td><td>WAPE</td><td><b>23.93%</b></td><td>Synthetic, 50 series, held-out</td></tr>
+<tr><td>Seasonal-naive baseline</td><td>WAPE</td><td>41.90%</td><td>Same held-out data</td></tr>
+<tr><td>Improvement</td><td>Relative WAPE reduction</td><td><b>−42.9%</b></td><td>—</td></tr>
+<tr><td>80% prediction interval</td><td>Empirical coverage</td><td><b>79.4%</b> (target 80%)</td><td>Held-out</td></tr>
+<tr><td>Test suite</td><td>Automated tests</td><td>28 tests</td><td>Local repo (private)</td></tr></tbody></table></div></details></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>What if the horizon grows, or a promotion hits?</h2>
+<p><span class="badge">L3 SIMULATION</span> Illustrative rules only — longer horizons widen the range; promotions lift the centre. This teaches the shape of the problem; it is <b>not</b> the trained model and its numbers must not be quoted as forecasts.</p>
+<div class="demo-grid"><div class="card">
+<label>Forecast horizon: <span id="h-v">7</span> days <input id="horizon" type="range" min="1" max="28" value="7"></label>
+<label>Promotion lift: <span id="p-v">0</span>% <input id="promo" type="range" min="0" max="80" value="0"></label>
+<label>Typical daily demand: <span id="b-v">100</span> units <input id="base" type="range" min="20" max="300" value="100"></label>
+</div><div class="card" aria-live="polite"><p class="kicker">Simulated planning range</p>
+<div class="big" id="wi-big">—</div><div class="band" aria-hidden="true"><i id="wi-dot" style="left:50%"></i></div>
+<p id="wi-text"></p><p class="note">Lesson: the further ahead you order, the wider the honest range — safety stock is the price of uncertainty.</p></div></div></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2>
+<div class="lifecycle"><span>50 synthetic series · 3 years</span><span>Lag / rolling / calendar features</span><span>HistGradientBoosting quantile models</span><span>Conformal calibration of the 80% interval</span><span>Inventory simulation</span><span>FastAPI /forecast + Streamlit (local)</span></div>
+<div class="grid3">
+<article class="card"><h3>Baseline first</h3><p>Seasonal-naive is the bar. A fancy model that cannot beat “same as last season” is not a model, it is decoration. HORIZON beats it by 42.9% relative WAPE on held-out synthetic data.</p></article>
+<article class="card"><h3>Quantiles, then conformal</h3><p>Quantile models estimate low/central/high demand; conformal calibration then adjusts the interval so its stated 80% coverage is honest — measured 79.4%.</p></article>
+<article class="card"><h3>Inventory simulation</h3><p>Forecasts feed a stock simulation (order-up-to policy, holding vs stockout costs). Any dollar figure from it is a <b>simulation under stated assumptions — not a saving</b> and not real retail evidence.</p></article></div></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why these choices?</h2><div class="grid3">
+<article class="card"><h3>WAPE, not accuracy</h3><p>Demand is a quantity, not a label. WAPE weights big sellers properly and stays readable for a manager: “we were off by about 24% of volume.”</p></article>
+<article class="card"><h3>Range over point</h3><p>A single number hides risk. The interval is what lets a manager choose a service level instead of gambling.</p></article>
+<article class="card"><h3>Synthetic, labelled</h3><p>No real store data was available, so 50 series over 3 years were generated with known seasonality/promotions. Honest label, limited claim: method works; real-world lift unproven.</p></article></div></section>
+<section class="section"><p class="kicker">The Failure Lab</p><h2>Where this model fails</h2><div class="grid3">
+<article class="card"><h3>Still 23.93% off</h3><p>Better than baseline is not “accurate”. Roughly a quarter of volume is mispredicted — enough to stock out or overstock on individual lines.</p></article>
+<article class="card"><h3>1 in 5 outside the band</h3><p>79.4% coverage means ~20.6% of actuals fall outside the 80% interval — by design, but a manager who treats the band as a guarantee will be surprised weekly.</p></article>
+<article class="card"><h3>Synthetic ≠ a real store</h3><p>Real demand has stockouts censoring sales, competitor moves, weather and local events this generator never modelled. Real retail saving is <b>unconfirmed</b>.</p></article></div>
+<p class="limit">See the shared <a href="failure-lab.html">Failure Lab</a> for failures across all 12 projects.</p></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>Evidence, with baselines</h2>
+<p><b>L2 recorded:</b> WAPE 23.93% vs seasonal-naive 41.90% (−42.9% relative), 80% interval coverage 79.4%, 28 automated tests, synthetic 50 series over 3 years. Inventory dollar outcomes are simulation only.</p>
+<h3>My contribution &amp; reproducibility</h3>
+<p>Built end-to-end as a portfolio project: data generation, feature engineering, quantile modelling, conformal calibration, inventory simulation, FastAPI + Streamlit, Docker, CI, 28 tests.</p>
+<p><span class="badge">PRIVATE CODE</span> The repository is private, so it is <b>not linked</b> here. Reproducibility for a reviewer: the method, metrics, data size and limits above are the public record; the system runs locally (L5), and no live demo is claimed.</p></section>
+<section class="section closing"><p class="kicker">Next</p><h2>Search with words. Discover with images.</h2><p>Next: PRISM Multimodal Search — where plain keyword search honestly beat my neural encoder.</p>
+<div class="cta center"><a class="btn primary" href="multimodal-search.html">Next project: PRISM</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main>
+<footer>Asjath Ahamed · Applied AI • Machine Learning • MLOps · Recorded results, simulations and limits are labelled on this page — nothing here is presented as a live model unless it says so.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{if(localStorage.theme)root.dataset.theme=localStorage.theme}catch(e){}
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.theme=root.dataset.theme}catch(e){}};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: WAPE 23.93% vs 41.90% baseline, 79.4% coverage, 28 tests, synthetic data labelled.", "engineer": "Engineer mode: HistGB quantile + conformal, seasonal-naive baseline, inventory simulation is not a saving."};
+const modeSel=$('#mode');try{modeSel.value=localStorage.mode||'explore'}catch(e){}
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]||modes.explore);try{localStorage.mode=modeSel.value}catch(e){}};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>The system studies each product's rhythm \u2014 weekly patterns, trend, promotions \u2014 and predicts demand as a range: probably around X, likely between A and B. Ordering inside that range balances empty shelves against wasted stock.</p>", "technical": "<h3>Technical</h3><p>HistGradientBoosting quantile regressors over lag, rolling-mean, calendar and promotion features for 50 synthetic series (3 years), with conformal calibration of the 80% interval. Held-out WAPE 23.93% vs seasonal-naive 41.90%; empirical coverage 79.4%. Served locally via FastAPI /forecast and Streamlit; 28 tests.</p>", "advanced": "<h3>Advanced</h3><p>Coverage is marginal, not conditional: 79.4% overall can hide under-coverage on promoted or volatile series. Synthetic generators share structure with the features, flattering WAPE. Production needs censored-demand correction (stockouts hide true demand), per-series calibration checks, drift monitoring and a real POS backtest before any saving claim.</p>"};
+function showLevel(k){const el=$('#explain');if(el)el.innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+const ROWS=[["Model WAPE (lower better)", 23.93, "23.93%"], ["Seasonal-naive WAPE", 41.9, "41.90%"], ["80% interval coverage", 79.4, "79.4%"]];
+const chart=$('#chart');
+if(chart){chart.innerHTML=ROWS.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${r[1]}%"></div></div><b>${r[2]}</b></div>`).join('');}
+
+// L3 replay simulation (illustrative units, not recorded model output)
+const ACTUAL=128;
+$('#guess').addEventListener('input',e=>$('#guess-v').textContent=e.target.value);
+$('#reveal').onclick=()=>{const g=+$('#guess').value,d=g-ACTUAL;
+ $('#replay-big').textContent=ACTUAL+' units';
+ $('#replay-text').textContent=(d===0?'Exactly right — in this simulation.':d<0?`You ordered ${g}: ${-d} units short. Empty shelves and lost sales — the promotion lifted demand more than last weeks suggested.`:`You ordered ${g}: ${d} units over. Cash sits on the shelf until it sells or expires.`)+' Illustrative actual, invented for teaching; recorded evidence is WAPE 23.93% / coverage 79.4%.';};
+$('#replay-reset').onclick=()=>{$('#replay-big').textContent='?';$('#replay-text').textContent='Make your call first — that is what a manager has to do, before knowing the answer.'};
+// L3 what-if simulation
+function wi(){const h=+$('#horizon').value,p=+$('#promo').value,b=+$('#base').value;
+ $('#h-v').textContent=h;$('#p-v').textContent=p;$('#b-v').textContent=b;
+ const centre=Math.round(b*h*(1+p/100)),spread=0.12+0.02*Math.sqrt(h);
+ const lo=Math.round(centre*(1-spread)),hi=Math.round(centre*(1+spread));
+ $('#wi-big').textContent=lo+'–'+hi+' units';
+ $('#wi-text').textContent=`Simulated ${h}-day demand centre ≈ ${centre} units with a ±${Math.round(spread*100)}% illustrative band. Longer horizon → wider band.`;}
+['horizon','promo','base'].forEach(id=>$('#'+id).addEventListener('input',wi));wi();
+</script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADAPT AI — How much of a model needs to change? | Asjath Ahamed</title><meta name="description" content="LoRA fine-tuning of a from-scratch MiniGPT for support tickets: 7.6% trainable parameters, exact-match and generalisation results on synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--acc:#4ADE80;--acc2:#A7F3D0}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--acc)} .badge{color:var(--acc)} th{color:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14}
+.hero{min-height:82vh}.sig{position:relative;border-radius:28px;padding:32px;min-height:340px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range],.demo-grid select{width:100%;margin-top:6px}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:14px 0}
+.bar-track{height:26px;background:var(--bg2);border-radius:8px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px;transition:width .7s ease}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.legend span{border:1px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:14px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--acc)}
+.muted{color:var(--muted)} .warn{color:var(--amber)} code{font-family:"JetBrains Mono",monospace}
+.pulse-line{height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);background-size:200% 100%;animation:flow 3.2s linear infinite;margin:22px 0}
+@keyframes flow{to{background-position:-200% 0}}
+.units{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;margin:18px 0}.unit{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--muted) 28%,transparent)}.unit.lit{background:var(--acc);box-shadow:0 0 6px var(--acc);animation:glow 2.6s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}@media(max-width:560px){.units{grid-template-columns:repeat(25,1fr)}}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.sig{min-height:260px}.bar-row{grid-template-columns:1fr 80px}.bar-row span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pulse-line,.unit.lit{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> ADAPT AI · LoRA Fine-Tuning · Support Tickets</p>
+<h1>How much of a model <span class="grad">needs to change?</span></h1><p class="sub">To teach a model a new job, you do not retrain all of it. ADAPT freezes a tiny from-scratch language model and trains only small adapter layers — 7.6% of the parameters.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">See the 7.6%</a><a class="btn" href="#evidence">See the evidence</a></div>
+<p><span class="badge">L3 · SIMULATION</span><span class="badge">L5 · ILLUSTRATIVE TICKETS</span><span class="badge">PRIVATE CODE</span><span class="badge">NOT LIVE</span></p><div class="stats"><div><b>672k</b><span>MiniGPT parameters</span></div><div><b>7.6%</b><span>trainable (LoRA)</span></div><div><b>100%</b><span>test exact-match</span></div><div><b>74.5%</b><span>generalisation</span></div></div></div>
+<div class="sig" aria-label="Signature animation: 1000 parameter units, 76 lit to show LoRA trainable share"><h3>1,000 units = the whole model</h3><p class="muted">Lit units are the part LoRA trains</p>
+<div class="units" id="units" aria-hidden="true"></div>
+<div class="big">76 / 1,000 lit</div><p class="muted">7.6% trainable · 92.4% frozen</p>
+<p><span class="badge">L5 · SCALE VISUAL</span> <span class="badge">SYNTHETIC TICKETS</span></p></div></section>
+<section class="section"><p class="kicker">Real-world story</p><h2>Retraining everything is the expensive way to learn</h2><p class="lead">A support team wants a model that answers tickets in their format. Full fine-tuning updates every parameter — slow, memory-hungry, and it can overwrite what the model already knew. LoRA asks a cheaper question: what if only a small, well-placed part changes?</p>
+<p>ADAPT proves the idea at miniature scale: a MiniGPT built from scratch (672k parameters), frozen, with LoRA adapters (rank 8) trained on synthetic support tickets.</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · honestly labelled</p><h2>Try a support ticket</h2>
+<div class="legend" aria-label="Demo level legend"><span><b>L2</b> recorded / precomputed result</span><span><b>L3</b> interactive simulation</span><span><b>L5</b> illustrative example</span><span class="warn">Nothing on this page is a live model.</span></div>
+<p class="lead"><span class="badge">L3 · SIMULATION</span> <span class="badge">L5 · ILLUSTRATIVE</span> Pick a ticket type to see the <i>style</i> of structured answer the adapter was trained to produce. This page does not run the model — outputs are illustrative examples, not live generation.</p>
+<div class="choices" role="group" aria-label="Choose a ticket type">
+<button data-ticket="password" aria-pressed="true">🔑 Password reset</button><button data-ticket="billing" aria-pressed="false">🧾 Billing question</button>
+<button data-ticket="bug" aria-pressed="false">🐛 Bug report</button><button data-ticket="unseen" aria-pressed="false">❓ Unseen phrasing</button></div>
+<div class="demo-grid"><div class="card"><p class="kicker">Incoming ticket (illustrative)</p><p id="t-in"></p></div>
+<div class="card" aria-live="polite"><p class="kicker">Adapter-style answer (illustrative)</p><p id="t-out"></p><p class="muted" id="t-note"></p></div></div></section>
+<section class="section"><p class="kicker">Three levels</p><h2>Simple, technical, advanced</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+<section class="section" id="evidence"><p class="kicker">Evidence</p><h2>Perfect on the test, human on new phrasings</h2>
+<div id="chart" role="img" aria-label="Bar chart: test exact-match 100 percent, generalisation 74.5 percent, trainable parameters 7.6 percent"></div><p class="note" id="chart-note">Synthetic support tickets. The gap between 100% and 74.5% is the most informative result: format learned perfectly, new phrasings only mostly.</p>
+<div class="tablewrap"><table><thead><tr><th>Measure</th><th>Result</th><th>What it proves</th><th>What it does not</th></tr></thead><tbody>
+<tr><td>Trainable parameters</td><td>7.6%</td><td>Adapters carry the new task</td><td>That 7.6% is optimal rank</td></tr>
+<tr><td>Test exact-match</td><td>100%</td><td>In-distribution format learned</td><td>Real ticket quality</td></tr>
+<tr><td>Generalisation exact-match</td><td>74.5%</td><td>Some transfer to new phrasings</td><td>Robustness to real customers</td></tr>
+<tr><td>QLoRA path</td><td>Simulation</td><td>Concept demonstrated on CPU</td><td>Real NF4 quantised training</td></tr></tbody></table></div><p>Honest reading: quote the 74.5%, not the 100%. A templated synthetic task flatters exact-match; generalisation to unseen phrasings is where the adapter actually earns its keep.</p></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>What if the adapter were bigger?</h2>
+<p class="note"><span class="badge">L3 · INTERACTIVE SIMULATION</span> Illustrative trade-off curve anchored at the measured point (7.6% trainable → 74.5% generalisation). Other points were not measured.</p><div class="demo-grid"><div class="card"><label>Trainable share <b id="wi-v">7.6%</b><input id="wi" type="range" min="1" max="100" step="0.1" value="7.6"></label>
+<p class="muted">100% = full fine-tuning (everything moves)</p></div>
+<div class="card" aria-live="polite"><p class="kicker">Illustrative generalisation</p><div class="big" id="wi-out">74.5%</div><p class="muted" id="wi-note">Measured point: LoRA at 7.6% trainable.</p></div></div></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2><div class="lifecycle"><span>MiniGPT from scratch</span><span>Freeze base</span><span>Inject LoRA r=8</span><span>Train adapters</span><span>Exact-match eval</span><span>Generalisation eval</span></div>
+<div class="grid3"><article class="card"><h3>MiniGPT from scratch</h3><p>A 672k-parameter transformer implemented directly — small enough to inspect every part, honest about being miniature.</p></article><article class="card"><h3>LoRA adapters</h3><p>Low-rank update matrices (rank 8) added to attention projections. Base weights never move; only 7.6% of parameters train.</p></article><article class="card"><h3>QLoRA-style simulation</h3><p>A CPU simulation of the quantised-base idea — labelled simulation, because real NF4/bitsandbytes training was not run.</p></article></div></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why I built it this way</h2><div class="grid3"><article class="card"><h3>Freeze, don't overwrite</h3><p>Keeping the base frozen preserves prior knowledge and makes the adapter a small, swappable file per task.</p></article><article class="card"><h3>Measure generalisation separately</h3><p>A single test score would have hidden the story. Unseen phrasings get their own number: 74.5%.</p></article><article class="card"><h3>Label the simulation</h3><p>Calling the QLoRA path 'QLoRA' without qualification would overclaim. It is a simulation, and the page says so.</p></article></div></section>
+<section class="section"><p class="kicker">Failure lab</p><h2>Where this fails</h2><div class="grid3"><article class="card"><h3>Templated synthetic tickets</h3><p>100% exact-match reflects a learnable template, not support competence. Real tickets are ambiguous and messy.</p></article><article class="card"><h3>Miniature scale</h3><p>672k parameters vs billions in real LLMs. Mechanism transfers; quality conclusions do not.</p></article><article class="card"><h3>25.5% generalisation miss</h3><p>One in four unseen phrasings still fails exact-match — the adapter memorises format more than meaning.</p></article></div></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>What was actually tested</h2><p>25 automated tests; synthetic ticket evaluation: test exact-match 100%, generalisation exact-match 74.5%, 7.6% trainable parameters. Real support quality is unconfirmed and not claimed.</p>
+<h3>My contribution</h3><p>Built end-to-end as a portfolio project: MiniGPT implementation, LoRA injection and training, QLoRA-style simulation, exact-match/generalisation evaluation, Streamlit app, FastAPI <code>/generate</code>, Docker and CI.</p><h3>Reproducibility</h3><p><span class="badge">PRIVATE CODE</span> This repository is private, so there is deliberately <b>no public link</b> here. Locally it runs as a Streamlit app + FastAPI service on synthetic tickets; the metrics above are the recorded evaluation.</p></section>
+<section class="section closing"><p class="kicker">Next project</p><h2>Turn conversations into decisions.</h2><p>Next: ECHOMIND — meeting intelligence that extracts decisions and action items with their source sentences.</p>
+<div class="cta center"><a class="btn primary" href="meeting-intelligence.html">Next: Meeting Intelligence →</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main><footer>Asjath Ahamed · ADAPT AI · Simulation and illustrative tickets are labelled; code is private, so no repo link.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+if(localStorage.theme)root.dataset.theme=localStorage.theme;
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.theme=root.dataset.theme};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: LoRA 7.6% trainable, generalisation 74.5%, 25 tests, private code.", "engineer": "Engineer mode: MiniGPT 672k from scratch, LoRA r=8, QLoRA is CPU simulation not NF4."};const modeSel=$('#mode');modeSel.value=localStorage.mode||'explore';
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]);localStorage.mode=modeSel.value};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>Imagine a textbook you cannot rewrite. LoRA sticks a few trainable sticky-notes in exactly the right places. The book stays frozen; the notes learn the new job. Here the notes are just 7.6% of the model.</p>", "technical": "<h3>Technical</h3><p>MiniGPT (672k params) implemented from scratch; base weights frozen; LoRA rank-8 adapters injected into attention projections \u2014 7.6% trainable. Trained on synthetic support tickets. Test exact-match 100% on held-out in-distribution tickets; 74.5% exact-match on generalisation phrasings. A QLoRA-style path is included as a CPU simulation.</p>", "advanced": "<h3>Advanced</h3><p>100% exact-match says the synthetic task is templated \u2014 memorising format is easy; the 74.5% generalisation score is the honest number. The QLoRA path is a <b>simulation</b>, not bitsandbytes NF4 quantisation, and no Hugging Face PEFT run was performed. At 672k parameters nothing here transfers directly to real LLM support quality; what transfers is the mechanism and the measurement discipline.</p>"};
+function showLevel(k){$('#explain').innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+$('#chart').innerHTML=[["Test exact-match", 100, "100%"], ["Generalisation exact-match", 74.5, "74.5%"], ["Trainable parameters", 7.6, "7.6%"]].map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar" style="width:${r[1]}%"></div></div><b class="metric">${r[2]}</b></div>`).join('');
+
+$('#units').innerHTML=Array.from({length:1000},(_,i)=>'<span class="unit'+(i<76?' lit':'')+'"></span>').join('');
+const T={password:{i:'“I forgot my password and the reset link expired. Help?”',o:'Category: account-access · Action: send fresh reset link · Priority: normal',n:'In-distribution phrasing — the kind the 100% test score covers.'},
+billing:{i:'“Why was I charged twice this month?”',o:'Category: billing · Action: check duplicate charge, refund if confirmed · Priority: high',n:'In-distribution phrasing — structured format the adapter learned.'},
+bug:{i:'“The export button spins forever on big files.”',o:'Category: bug-report · Action: reproduce with large file, escalate to engineering · Priority: high',n:'In-distribution phrasing — category and next step in fixed format.'},
+unseen:{i:'“Yo, the thingy for getting my stuff out just hangs lol”',o:'Category: bug-report (?) · Action: clarify which export, file size · Priority: normal',n:'Unseen phrasing — this is the 74.5% generalisation zone: often right, sometimes unsure. Illustrative, not model output.'}};
+function showT(k){const t=T[k];$('#t-in').textContent=t.i;$('#t-out').textContent=t.o;$('#t-note').textContent=t.n;
+$$('[data-ticket]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ticket===k))}
+$$('[data-ticket]').forEach(b=>b.onclick=()=>showT(b.dataset.ticket));showT('password');
+function wi(){const w=+$('#wi').value;$('#wi-v').textContent=w.toFixed(1)+'%';
+ const v=Math.min(92,74.5+14*Math.log10(w/7.6+0.9));
+ $('#wi-out').textContent=v.toFixed(1)+'%';
+ $('#wi-note').textContent=Math.abs(w-7.6)<0.05?'Measured point: LoRA at 7.6% trainable → 74.5%.':w>=99?'Full fine-tuning: everything moves — cost and forgetting risk return. Illustrative only.':'Illustrative curve — this adapter size was not measured.'}
+$('#wi').addEventListener('input',wi);wi();
+
+</script></body></html>

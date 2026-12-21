@@ -1,0 +1,225 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Failure Lab — Where my models fail | Asjath Ahamed</title><meta name="description" content="Seven recorded model failures across 12 AI projects: input, expected, actual, why, evidence and improvement.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--accent:#F5B942;--accent2:#FF6577}
+[data-theme=light]{--accent:#B45309;--accent2:#BE123C}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--accent)} .badge{color:var(--accent)} th{color:var(--accent)!important}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071018}
+[data-theme=light] .btn.primary{color:#fff}
+.bar-fill,.bar{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.choices button[aria-pressed=true],.failure-tabs button[aria-pressed=true]{background:var(--accent);color:#071018;border-color:transparent;font-weight:700}
+[data-theme=light] .choices button[aria-pressed=true]{color:#fff}
+.hero{min-height:82vh}.sig{border:1px solid var(--border);border-radius:28px;padding:28px;min-height:340px;background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.sig .note{font-size:14px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:14px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range]{width:100%;accent-color:var(--accent)}
+.demo-grid select{width:100%;margin-top:6px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(34px,5vw,54px);line-height:1.05;color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.legend span{border:1px solid var(--border);border-radius:14px;padding:10px 14px;background:var(--bg2);color:var(--muted);font-size:14px}.legend b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--bg2);text-align:center;transition:.25s}
+.tile .shape{font-size:44px;line-height:1.2}.tile b{display:block;font-family:Manrope}.tile span{color:var(--muted);font-size:13px}
+.tile.hit{outline:3px solid var(--accent);transform:translateY(-3px)}
+.band{height:26px;border-radius:999px;background:color-mix(in srgb,var(--accent) 25%,transparent);position:relative;margin:18px 0}
+.band i{position:absolute;top:-6px;bottom:-6px;width:6px;border-radius:3px;background:var(--accent2)}
+.plan{margin:0;padding-left:20px}.plan li{margin:10px 0}
+.failgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.failgrid div{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--bg2)}.failgrid b{color:var(--accent);font-family:Manrope}.failgrid p{color:var(--muted);margin:.3em 0}
+@media(max-width:900px){.demo-grid,.failgrid{grid-template-columns:1fr}.sig{min-height:240px}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tablewrap table{min-width:520px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="failure-lab.html">Failure Lab</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> THE FAILURE LAB · All 12 Projects</p>
+<h1>Where my <span class="grad">models fail</span></h1>
+<p class="sub">Every project here is shown with a success, a failure, and what I would improve next. Pick a case, flip between success and failure, and inspect the evidence. Numbers are <b>L2 recorded evaluation results</b>; nothing on this page is a live model (L5), and no private code is linked.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#cases">Inspect the failures</a><a class="btn" href="index.html#projects">All 12 projects</a></div>
+<p><span class="badge">L2 RECORDED EVIDENCE</span><span class="badge">L3 TOGGLE SIMULATION OF VIEW</span><span class="badge">L5 NOT LIVE</span></p>
+<div class="stats"><div><b>7</b><span>failure cases</span></div><div><b>12</b><span>projects covered by the lab</span></div><div><b>2</b><span>real-data benchmarks</span></div><div><b>0</b><span>private links</span></div></div>
+</div>
+<div class="sig" aria-label="Signature visual: success and failure side by side"><h3>Signature: success ⇄ failure</h3>
+<p class="note">The same model, both readings. A metric without its failure mode is marketing.</p>
+<div class="tiles">
+<div class="tile hit"><div class="shape">✓</div><b>Success</b><span>what the evidence supports</span></div>
+<div class="tile"><div class="shape">⇄</div><b>Toggle</b><span>flip the reading</span></div>
+<div class="tile"><div class="shape">✕</div><b>Failure</b><span>where it breaks, and why</span></div>
+</div>
+<p>Each case: input → expected → actual → why → evidence → improvement.</p></div>
+</section>
+
+<section class="section"><p class="kicker">Real-world story</p><h2>Why publish your failures?</h2>
+<p class="lead">Because a recruiter, a reviewer, or a user will find them anyway. A model card that hides precision 37.2%, an 11.61-day delivery window, or a keyword baseline beating the neural net is not confidence — it is a liability. This lab is the portfolio's honesty mechanism.</p>
+<div class="legend" aria-label="Demo honesty levels">
+<span><b>L2 · Recorded</b> — precomputed results from the project's own evaluation, embedded here.</span>
+<span><b>L3 · Simulation</b> — illustrative in-browser rules to teach the idea; not the model, not a prediction to quote.</span>
+<span><b>L5 · Not live here</b> — the real system runs locally; this page does not run live inference.</span></div>
+</section>
+
+<section class="section" id="cases"><p class="kicker">Interactive cases · L2 recorded evidence</p><h2>Seven failures, inspected</h2>
+<div class="failure-tabs" role="tablist" aria-label="Failure Lab cases" id="fail-tabs"></div>
+<div class="choices" role="group" aria-label="Success or failure view">
+<button id="view-success" aria-pressed="false">✓ Success view</button>
+<button id="view-failure" aria-pressed="true">✕ Failure view</button></div>
+<div class="card" id="fail-panel" aria-live="polite"></div>
+<noscript><div class="grid3">
+<article class="card"><h3>ParcelPulse window</h3><p>Real Olist MAE 3.341 days, but the 80% window is 11.61 days wide — too wide for customers.</p></article>
+<article class="card"><h3>SkillForge precision</h3><p>Recall 74.5%, precision 37.2% on IBM fictional data — supportive use only, never employment decisions.</p></article>
+<article class="card"><h3>BM25 beats my encoder</h3><p>Text→Image Recall@5: BM25 0.825 vs dual encoder 0.662 on a synthetic 2,000-item catalogue.</p></article>
+<article class="card"><h3>CV under noise</h3><p>Synthetic CNN macro-F1 0.9981 clean, 0.575 under heavy noise.</p></article>
+<article class="card"><h3>Fraud FP/FN</h3><p>Real ULB: 10 false positives, 20 of 75 frauds missed (precision 84.6%, recall 73.3%).</p></article>
+<article class="card"><h3>Voice ASR simulation</h3><p>Clean synthetic F1 1.00; ASR errors are simulated, so real speech accuracy is unconfirmed.</p></article>
+<article class="card"><h3>MLOps drift</h3><p>Drift PSI 0.005 → 0.574 in simulation; k8s/Terraform examples were never applied.</p></article>
+</div></noscript></section>
+
+<section class="section"><p class="kicker">Result explanation</p><h2>Three levels</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"><h3>Simple</h3><p>Each case shows what went in, what should have happened, what actually happened, why, the numbers that prove it, and the fix I would try next.</p></div></section>
+
+<section class="section"><p class="kicker">Interactive graph · L2 recorded evidence</p><h2>The honesty gap, in bars</h2>
+<p class="lead">Clean/synthetic scores beside harder/real ones. The drop between each pair is the most useful number in this portfolio.</p>
+<div class="card"><div id="chart" role="img" aria-label="Bar chart comparing clean and hard evaluation results"></div></div>
+<details class="card" open><summary>Chart data as a table (accessible alternative)</summary><div class="tablewrap">
+<table><thead><tr><th>Project</th><th>Easy setting</th><th>Hard setting</th><th>Lesson</th></tr></thead><tbody>
+<tr><td>Fraud (PR-AUC)</td><td>0.962 synthetic</td><td>0.752 real ULB</td><td>Real fraud is rarer and messier</td></tr>
+<tr><td>CV quality (macro-F1)</td><td>0.9981 clean synthetic</td><td>0.575 heavy noise</td><td>Factory conditions break clean models</td></tr>
+<tr><td>Multimodal text→image (Recall@5)</td><td>0.825 BM25 baseline</td><td>0.662 dual encoder</td><td>Baselines can beat neural nets</td></tr>
+<tr><td>SkillForge (precision vs recall)</td><td>74.5% recall</td><td>37.2% precision</td><td>Catching most ≠ being right</td></tr>
+<tr><td>ParcelPulse (days)</td><td>MAE 3.341 real Olist</td><td>11.61-day 80% window</td><td>Accurate centre, useless width</td></tr>
+</tbody></table></div></details></section>
+
+<section class="section"><p class="kicker">What-if · L3 simulation of viewpoint</p><h2>What if you only read the success view?</h2>
+<p>Flip the toggle in the cases above. Success-only reading is how synthetic 0.962 becomes a production promise. The failure view is the same evidence with the limits attached — that is the version an engineer should ship decisions on. (The toggle changes presentation only; it runs no model.)</p></section>
+
+<section class="section"><p class="kicker">How it works</p><h2>How each case was produced</h2>
+<div class="lifecycle"><span>Baseline first</span><span>Held-out evaluation</span><span>Name the metric</span><span>State the data</span><span>Show the failure</span><span>Propose the fix</span></div>
+<div class="grid3">
+<article class="card"><h3>Recorded, not rerun live</h3><p>Figures come from each project's own evaluation reports (L2). This static page runs no inference (L5).</p></article>
+<article class="card"><h3>Private code stays private</h3><p>Cases from private repositories show metrics and method only — no links, no code exposure.</p></article>
+<article class="card"><h3>Simulations labelled</h3><p>Where errors were simulated (voice ASR, MLOps drift), the case says so in its evidence line.</p></article></div></section>
+
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why show this at all?</h2><div class="grid3">
+<article class="card"><h3>Trust over polish</h3><p>A stated limit can be engineered around; a hidden one becomes an incident.</p></article>
+<article class="card"><h3>Fixes, not excuses</h3><p>Every case ends with a concrete improvement — routing, calibration, narrower windows, real data.</p></article>
+<article class="card"><h3>Interview-proof</h3><p>Each failure is a decision I can explain: metric, baseline, data, trade-off.</p></article></div></section>
+
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>Evidence standard</h2>
+<p>Two cases rest on real data (Fraud ULB 284,807 transactions; ParcelPulse Olist test n=12,456). The rest are synthetic or fictional and labelled as such in every case. I built all 12 projects end-to-end; this lab curates their recorded evaluations. Public code is linked only where it is public (e.g. <a href="https://github.com/asjath44/SkillForge-AI" target="_blank" rel="noopener">SkillForge-AI ↗</a>, <a href="fraud-detection.html">Fraud project page</a>); private repositories are never linked.</p></section>
+
+<section class="section closing"><p class="kicker">Next</p><h2>Back to the projects — limits included.</h2>
+<div class="cta center"><a class="btn primary" href="index.html#projects">All 12 projects</a><a class="btn" href="demand-forecasting.html">HORIZON Demand</a><a class="btn" href="multimodal-search.html">PRISM Search</a><a class="btn" href="staff-retention.html">SkillForge</a></div></section>
+</main>
+<footer>Asjath Ahamed · Applied AI • Machine Learning • MLOps · Recorded results, simulations and limits are labelled on this page — nothing here is presented as a live model unless it says so.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{if(localStorage.theme)root.dataset.theme=localStorage.theme}catch(e){}
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.theme=root.dataset.theme}catch(e){}};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: 7 recorded failure cases with metrics, baselines and fixes; no private links.", "engineer": "Engineer mode: input/expected/actual/why/evidence/improvement per case; synthetic vs real labelled."};
+const modeSel=$('#mode');try{modeSel.value=localStorage.mode||'explore'}catch(e){}
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]||modes.explore);try{localStorage.mode=modeSel.value}catch(e){}};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>Each case shows what went in, what should have happened, what actually happened, why, the numbers that prove it, and the fix I would try next.</p>", "technical": "<h3>Technical</h3><p>Cases are drawn from held-out evaluations with named metrics and baselines: PR-AUC, Recall@5, macro-F1, MAE, coverage, PSI. Synthetic/fictional data is labelled per case; two cases use real benchmarks (ULB, Olist).</p>", "advanced": "<h3>Advanced</h3><p>Failure modes cluster into distribution shift (CV noise, drift), base-rate effects (fraud, SkillForge precision), calibration width (ParcelPulse), baseline dominance (BM25) and simulation validity (ASR). Each implies a different mitigation \u2014 conflating them produces generic 'more data' non-fixes.</p>"};
+function showLevel(k){const el=$('#explain');if(el)el.innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+const ROWS=[["Fraud PR-AUC synthetic", 96.2, "0.962"], ["Fraud PR-AUC real ULB", 75.2, "0.752"], ["CV macro-F1 clean", 99.81, "0.9981"], ["CV macro-F1 heavy noise", 57.5, "0.575"], ["BM25 Recall@5", 82.5, "0.825"], ["Encoder Recall@5", 66.2, "0.662"]];
+const chart=$('#chart');
+if(chart){chart.innerHTML=ROWS.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${r[1]}%"></div></div><b>${r[2]}</b></div>`).join('');}
+
+// L2 recorded cases; toggle changes view only (L3 presentation, no model)
+const CASES=[
+{id:'parcel',tab:'ParcelPulse window',title:'ParcelPulse — accurate centre, unusable window',
+ input:'Real Olist order at checkout (route, distance, seller history); regional variant is synthetic and secondary.',
+ expected:'A delivery estimate a customer can plan around: a date, or a narrow window.',
+ actual:'MAE 3.341 days beats the company estimate (9.726 days), but the calibrated 80% arrival window is 11.61 days wide.',
+ why:'Real delivery times have heavy tails; honest conformal calibration must widen the interval to keep 82.4% coverage.',
+ evidence:'L2 recorded: Olist test n=12,456; MAE 3.341 vs route baseline 4.472, Ridge 4.033, company estimate 9.726; coverage 82.4%, width 11.61 days. Private code — not linked.',
+ improvement:'Route- and horizon-conditional calibration, quantile models per lane, and showing a date range only as narrow as coverage honestly allows.',
+ success:'On real data it beats both baselines and the company estimate by a wide margin, with coverage (82.4%) close to target.',
+ bars:[['Model MAE (days)',33.41,'3.341'],['Company estimate MAE',97.26,'9.726'],['Window width (days)',116.1,'11.61']]},
+{id:'skill',tab:'SkillForge precision',title:'SkillForge — catches most, flags many',
+ input:'IBM fictional HR records (n=1,470): workload, training, commute, growth signals. Protected attributes audit-only.',
+ expected:'Flag people who may need support, without labelling people who are fine.',
+ actual:'Recall 74.5% but precision 37.2% — about 5 in 8 flags are false alarms.',
+ why:'Leaving is relatively rare and patterns overlap; catching 3 in 4 leavers necessarily sweeps in many stayers.',
+ evidence:'L2 recorded: test PR-AUC 0.605, ROC-AUC 0.793, precision 37.2%, recall 74.5%; fictional data; 7 tests; public code.',
+ improvement:'Group-level supportive offers instead of individual labels, human review, consented real data, causal designs before claiming intervention effects. Never employment decisions.',
+ success:'Ranking quality is real within the fictional data (PR-AUC 0.605) and the fairness audit + supportive framing contain the harm of false alarms.',
+ bars:[['Recall',74.5,'74.5%'],['Precision',37.2,'37.2%'],['PR-AUC',60.5,'0.605']]},
+{id:'bm25',tab:'BM25 vs encoder',title:'PRISM — keyword search beat my neural encoder',
+ input:'Text query over a synthetic 2,000-item catalogue; exact target item must rank in the top 5.',
+ expected:'The trained dual encoder understands meaning and beats keyword matching.',
+ actual:'Text→Image Recall@5: BM25 0.825, hybrid 0.782, dual encoder 0.662.',
+ why:'Catalogue text is keyword-rich (colour, type, brand); exact-token matching is BM25 home turf, and the small synthetic training set limits the encoder.',
+ evidence:'L2 recorded: Recall@5 above; image→text 0.970, image→image 0.905; 37 tests; synthetic catalogue. Private code — not linked.',
+ improvement:'Per-query routing (BM25/hybrid for text, encoder for images), hard-negative mining, larger real catalogue, CLIP-scale backbone (designed, not run).',
+ success:'Where keywords cannot go — image queries — the encoder is strong: 0.970 and 0.905 Recall@5.',
+ bars:[['BM25 text→image',82.5,'0.825'],['Hybrid',78.2,'0.782'],['Dual encoder',66.2,'0.662']]},
+{id:'cv',tab:'CV under noise',title:'OPTISCAN — near-perfect clean, fragile noisy',
+ input:'Synthetic factory inspection images, 6 classes; then the same task under heavy noise.',
+ expected:'A CNN with macro-F1 0.9981 should inspect parts reliably.',
+ actual:'Heavy noise drops macro-F1 to 0.575. Grad-CAM localisation IoU is only 0.317 even when classification is right.',
+ why:'Synthetic clean images share generator structure with training data; noise is a distribution shift the model never learned to ignore, and attention is loosely localised.',
+ evidence:'L2 recorded: CNN accuracy 0.9981, macro-F1 0.9981, synthetic n=540 test; heavy-noise F1 0.575; Grad-CAM IoU 0.317; 27 tests. Private code — not linked.',
+ improvement:'Noise/blur augmentation matched to factory conditions, real defect images, localisation-aware training, reject-to-human threshold.',
+ success:'Clean-condition classification and the HOG/SVM comparison pipeline work end-to-end with explainability checks.',
+ bars:[['Macro-F1 clean',99.81,'0.9981'],['Macro-F1 heavy noise',57.5,'0.575'],['Grad-CAM IoU',31.7,'0.317']]},
+{id:'fraud',tab:'Fraud FP / FN',title:'SENTINEL — 10 good payments flagged, 20 frauds missed',
+ input:'Real ULB transactions (284,807; 492 fraud, 0.172%), time-ordered split, test 56,962 with 75 frauds.',
+ expected:'Catch fraud without blocking real customers.',
+ actual:'HistGB precision 84.6%, recall 73.3%: 10 false positives, 20 of 75 frauds missed. Synthetic PR-AUC 0.962 falls to 0.752 on real data.',
+ why:'Fraud is rare and PCA-anonymised features hide velocity/geo signals; thresholds trade customer friction against losses.',
+ evidence:'L2 recorded: real PR-AUC 0.752 (logistic 0.747, precision 50.4%, recall 80.0%); confusion TP/FP/FN/TN 55/10/20/56,877. Public code + live demo on the fraud page.',
+ improvement:'Calibration, review-capacity-aware thresholds, drift and chargeback-delay handling, richer consented features.',
+ success:'A real-data benchmark with cost-based thresholds and an honest precision/recall trade-off, plus a live demo.',
+ bars:[['Precision real',84.6,'84.6%'],['Recall real',73.3,'73.3%'],['PR-AUC real',75.2,'0.752']]},
+{id:'voice',tab:'Voice ASR simulation',title:'ECHOMIND — perfect transcript, simulated ears',
+ input:'Synthetic meeting audio/transcripts; decisions and actions extracted; ASR errors injected by a simulated error channel.',
+ expected:'Meeting intelligence that works on real speech.',
+ actual:'Clean synthetic action/decision F1 1.00 and DER 1.93% — but there is no real ASR, so real-speech accuracy is unconfirmed.',
+ why:'The pipeline (VAD/MFCC diarization, extraction, TextRank) was tested where the transcript is essentially given; simulated errors cannot prove robustness to real accents, overlap and noise.',
+ evidence:'L2/L3 labelled: DER 1.93%, F1 1.00 clean synthetic, 27 tests; ASR simulated by design. Private code — not linked.',
+ improvement:'Plug in a real ASR model, evaluate on consented real meetings, report extraction F1 as a function of word-error rate.',
+ success:'Diarization, extraction and summarisation work end-to-end on the synthetic benchmark with source-linked actions.',
+ bars:[['Action/decision F1 clean',100,'1.00'],['DER (lower better)',1.93,'1.93%']]},
+{id:'mlops',tab:'MLOps drift',title:'ATLAS — drift caught in simulation, infra never applied',
+ input:'Synthetic churn stream with scheduled drift; registry, quality gates, canary/shadow, rollback.',
+ expected:'Production-style monitoring that rejects bad models and rolls back safely.',
+ actual:'Drift PSI rises 0.005 → 0.574 and the bad model is rejected; retrained AUC 0.6895 vs 0.6712. But Kubernetes/Terraform examples were never applied to real infrastructure.',
+ why:'The control logic is real code; the environment is simulated. Scheduled drift is tidier than production drift, and unapplied IaC proves nothing about operability.',
+ evidence:'L2/L3 labelled: PSI 0.005→0.574, AUC 0.6895 vs 0.6712, 48 tests, synthetic churn. Public code.',
+ improvement:'Deploy to a real small environment, game-day the rollback, alert on delayed labels, measure gate false-rejection rate.',
+ success:'Gates, drift detection (PSI/KS), canary/shadow and rollback logic are implemented and tested (48 tests).',
+ bars:[['PSI before drift',0.5,'0.005'],['PSI after drift',57.4,'0.574'],['Retrained AUC',68.95,'0.6895']]}
+];
+let cur='parcel',view='failure';
+const tabs=$('#fail-tabs');
+tabs.innerHTML=CASES.map(c=>`<button role="tab" data-case="${c.id}" aria-selected="${c.id===cur}">${c.tab}</button>`).join('');
+function render(){const c=CASES.find(x=>x.id===cur);
+ $$('#fail-tabs [data-case]').forEach(b=>b.setAttribute('aria-selected',b.dataset.case===cur));
+ $('#view-success').setAttribute('aria-pressed',view==='success');
+ $('#view-failure').setAttribute('aria-pressed',view==='failure');
+ const headline=view==='success'?`<p class="lead">✓ <b>Success:</b> ${c.success}</p>`:`<p class="lead">✕ <b>Failure:</b> ${c.actual}</p>`;
+ $('#fail-panel').innerHTML=`<h3>${c.title}</h3>${headline}
+ <div class="failgrid">
+ <div><b>Input</b><p>${c.input}</p></div><div><b>Expected</b><p>${c.expected}</p></div><div><b>Actual</b><p>${c.actual}</p></div>
+ <div><b>Why</b><p>${c.why}</p></div><div><b>Evidence</b><p>${c.evidence}</p></div><div><b>Improvement</b><p>${c.improvement}</p></div></div>
+ <div role="img" aria-label="Recorded metrics for ${c.tab}">${c.bars.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,r[1])}%"></div></div><b>${r[2]}</b></div>`).join('')}</div>`;}
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b){cur=b.dataset.case;render();}});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const i=CASES.findIndex(c=>c.id===cur),n=(i+(e.key==='ArrowRight'?1:-1)+CASES.length)%CASES.length;
+ cur=CASES[n].id;render();document.querySelector(`[data-case="${cur}"]`).focus();});
+$('#view-success').onclick=()=>{view='success';render();};
+$('#view-failure').onclick=()=>{view='failure';render();};
+render();
+</script></body></html>

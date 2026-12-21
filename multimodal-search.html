@@ -1,0 +1,140 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRISM Multimodal Search — Search with words. Discover with images. | Asjath Ahamed</title><meta name="description" content="Multimodal product search: BM25 Recall@5 0.825 beats dual encoder 0.662 on text; image-to-text 0.970. Synthetic catalogue labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--accent:#FF7A66;--accent2:#FFB59E}
+[data-theme=light]{--accent:#C2410C;--accent2:#9A3412}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--accent)} .badge{color:var(--accent)} th{color:var(--accent)!important}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071018}
+[data-theme=light] .btn.primary{color:#fff}
+.bar-fill,.bar{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.choices button[aria-pressed=true],.failure-tabs button[aria-pressed=true]{background:var(--accent);color:#071018;border-color:transparent;font-weight:700}
+[data-theme=light] .choices button[aria-pressed=true]{color:#fff}
+.hero{min-height:82vh}.sig{border:1px solid var(--border);border-radius:28px;padding:28px;min-height:340px;background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.sig .note{font-size:14px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:14px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range]{width:100%;accent-color:var(--accent)}
+.demo-grid select{width:100%;margin-top:6px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(34px,5vw,54px);line-height:1.05;color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.legend span{border:1px solid var(--border);border-radius:14px;padding:10px 14px;background:var(--bg2);color:var(--muted);font-size:14px}.legend b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--bg2);text-align:center;transition:.25s}
+.tile .shape{font-size:44px;line-height:1.2}.tile b{display:block;font-family:Manrope}.tile span{color:var(--muted);font-size:13px}
+.tile.hit{outline:3px solid var(--accent);transform:translateY(-3px)}
+.band{height:26px;border-radius:999px;background:color-mix(in srgb,var(--accent) 25%,transparent);position:relative;margin:18px 0}
+.band i{position:absolute;top:-6px;bottom:-6px;width:6px;border-radius:3px;background:var(--accent2)}
+.plan{margin:0;padding-left:20px}.plan li{margin:10px 0}
+.failgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.failgrid div{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--bg2)}.failgrid b{color:var(--accent);font-family:Manrope}.failgrid p{color:var(--muted);margin:.3em 0}
+@media(max-width:900px){.demo-grid,.failgrid{grid-template-columns:1fr}.sig{min-height:240px}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tablewrap table{min-width:520px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="failure-lab.html">Failure Lab</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> PRISM · Multimodal Search</p>
+<h1>Search with words. <span class="grad">Discover with images.</span></h1>
+<p class="sub">Type “red running shoes”, or show a photo and find similar products. PRISM does both — and this page honestly shows where <b>plain keyword search beat my neural encoder</b>.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">Try “same, but blue”</a><a class="btn" href="index.html#projects">All 12 projects</a></div>
+<p><span class="badge">L2 RECORDED RESULTS</span><span class="badge">L3 SIMULATION</span><span class="badge">L5 NOT LIVE HERE · PRIVATE CODE</span></p>
+<div class="stats"><div><b>0.825</b><span>Text→Image Recall@5 (BM25)</span></div><div><b>0.662</b><span>Text→Image Recall@5 (dual encoder)</span></div><div><b>0.970</b><span>Image→Text Recall@5</span></div><div><b>0.905</b><span>Image→Image Recall@5</span></div></div>
+</div>
+<div class="sig" aria-label="Signature visual: product tiles found by words and images"><h3>Signature: one catalogue, two ways in</h3>
+<p class="note">Fictional tiles (L3 illustration). Recorded Recall@5 evidence is below.</p>
+<div class="tiles">
+<div class="tile hit"><div class="shape">👟</div><b>Red runner</b><span>found by words</span></div>
+<div class="tile"><div class="shape">🎒</div><b>Trail pack</b><span>similar shape</span></div>
+<div class="tile hit"><div class="shape">🧢</div><b>Coral cap</b><span>found by image</span></div>
+</div>
+<p>Words and images are mapped into one shared space — so a query in either form can rank the whole catalogue. <b>Similarity is a ranking score, not a probability.</b></p></div>
+</section>
+
+<section class="section"><p class="kicker">Real-world story</p><h2>The shopper who cannot describe it</h2>
+<p class="lead">“The shoes like the ones in this photo, but blue.” Keyword search needs the right words; shoppers often have a picture instead. Multimodal search accepts both — <b>if</b> it actually beats the simple baseline.</p>
+<p>Recall@5 asks: <i>is the exact right item in the top 5 results?</i> On this synthetic 2,000-item catalogue, text→image search was won by <b>BM25 keyword matching (0.825)</b>, ahead of my dual encoder (0.662) and even the hybrid (0.782). The encoder earns its place where keywords cannot go: image→text (0.970) and image→image (0.905).</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · labelled, never fake-live</p><div class="legend" aria-label="Demo honesty levels">
+<span><b>L2 · Recorded</b> — precomputed results from the project's own evaluation, embedded here.</span>
+<span><b>L3 · Simulation</b> — illustrative in-browser rules to teach the idea; not the model, not a prediction to quote.</span>
+<span><b>L5 · Not live here</b> — the real system runs locally; this page does not run live inference.</span></div><h2>“Same, but blue” — refinement simulation</h2>
+<p class="lead"><span class="badge">L3 SIMULATION</span> Fictional tiles and illustrative similarity scores, showing the interaction. Recorded evidence is the Recall@5 table (L2). No live model runs here (L5 — local system, private code, not linked).</p>
+<div class="choices" role="group" aria-label="Choose a simulated query">
+<button data-q="words" aria-pressed="true">Words: “red running shoes”</button>
+<button data-q="image" aria-pressed="false">Image: photo of red runner</button>
+<button data-q="blue" aria-pressed="false">Refine: “same, but blue”</button></div>
+<div class="tiles" id="prism-tiles" aria-live="polite"></div>
+<p class="note" id="prism-note"></p>
+<p class="limit">Similarity ≠ probability: a 0.91 similarity does <b>not</b> mean “91% chance this is what you want”. It only orders results.</p></section>
+<section class="section"><p class="kicker">Result explanation</p><h2>Three levels</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"><h3>Simple</h3><p>Every product gets two descriptions — its words and its picture — translated into numbers in one shared map. Your query, typed or photographed, lands on the same map, and the nearest products are shown first.</p></div></section>
+<section class="section"><p class="kicker">Interactive graph · L2 recorded evaluation</p><h2>Keyword search won one race. The encoder won the others.</h2><p class="lead">Recorded exact-item Recall@5 on held-out queries over a synthetic 2,000-item catalogue. Higher is better. Showing the loss (BM25 0.825 vs dual encoder 0.662 on text→image) is the point.</p>
+<div class="card"><div id="chart" role="img" aria-label="Bar chart of recorded evaluation metrics"></div></div>
+<details class="card" open><summary>Chart data as a table (accessible alternative)</summary><div class="tablewrap"><table><thead><tr><th>Task</th><th>Method</th><th>Recall@5</th><th>Data</th></tr></thead><tbody>
+<tr><td>Text → Image</td><td>BM25 keyword baseline</td><td><b>0.825</b></td><td>Synthetic 2,000-item catalogue, held-out queries</td></tr>
+<tr><td>Text → Image</td><td>Hybrid (BM25 + encoder)</td><td>0.782</td><td>Same</td></tr>
+<tr><td>Text → Image</td><td>Dual encoder (InfoNCE)</td><td>0.662</td><td>Same</td></tr>
+<tr><td>Image → Text</td><td>Dual encoder</td><td><b>0.970</b></td><td>Same</td></tr>
+<tr><td>Image → Image</td><td>Dual encoder</td><td><b>0.905</b></td><td>Same</td></tr>
+<tr><td>Test suite</td><td>Automated tests</td><td>37 tests</td><td>Local repo (private)</td></tr></tbody></table></div></details></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>What if the shopper refines instead of restarting?</h2>
+<p><span class="badge">L3 SIMULATION</span> Use the demo above: start from words or an image, then apply “same, but blue”. The simulated ranking keeps the shoe shape and swaps the colour attribute — the interaction a real catalogue needs, shown without pretending a live model answered.</p>
+<p>Design lesson recorded from the evaluation: route text queries through BM25/hybrid (0.825 / 0.782) and image queries through the encoder (0.970 / 0.905). One method for everything would be worse.</p></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2>
+<div class="lifecycle"><span>Synthetic 2,000-item catalogue</span><span>Text + image encoders</span><span>InfoNCE contrastive training</span><span>Shared embedding space</span><span>IVF index for fast nearest neighbours</span><span>BM25 + hybrid reranking</span><span>FastAPI /search/* + Streamlit (local)</span></div>
+<div class="grid3">
+<article class="card"><h3>Dual encoder</h3><p>Separate text and image towers trained with InfoNCE so matching pairs land close and mismatches far apart in one space.</p></article>
+<article class="card"><h3>IVF index</h3><p>Approximate nearest-neighbour search over clustered embeddings, so ranking a catalogue stays fast as it grows.</p></article>
+<article class="card"><h3>BM25 kept, on purpose</h3><p>Exact words (brand, colour, model) are keyword search's home turf. The hybrid exists because the baseline won — evidence over fashion.</p></article></div>
+<p class="note">A CLIP-based path was designed but <b>not run</b>; no CLIP results are claimed.</p></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why these choices?</h2><div class="grid3">
+<article class="card"><h3>Recall@5, exact item</h3><p>Shoppers scan the first screen. “Right item in top 5” is stricter and more honest than vague relevance scores.</p></article>
+<article class="card"><h3>Publish the loss</h3><p>BM25 beating the encoder on text (0.825 vs 0.662) is reported first, not buried. It changes the architecture: hybrid routing.</p></article>
+<article class="card"><h3>Synthetic catalogue</h3><p>2,000 generated items with known matches make exact-item evaluation possible. Real product photography, messy titles and duplicates remain untested.</p></article></div></section>
+<section class="section"><p class="kicker">The Failure Lab</p><h2>Where this model fails</h2><div class="grid3">
+<article class="card"><h3>Text queries</h3><p>Dual encoder Recall@5 0.662 vs BM25 0.825: on exact words, the neural model loses about 1 query in 6 that keywords would have won.</p></article>
+<article class="card"><h3>Hybrid still second</h3><p>Blending reached 0.782 — better than the encoder alone, still below pure BM25 for text. Fusion weights need per-query routing, not a fixed mix.</p></article>
+<article class="card"><h3>Clean synthetic images</h3><p>Generated catalogue items lack real-world clutter, occlusion and duplicate listings. Image→image 0.905 will not transfer unchanged to a real shop.</p></article></div>
+<p class="limit">Full case in the <a href="failure-lab.html">Failure Lab</a>: “BM25 beats my encoder”.</p></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>Evidence, with baselines</h2>
+<p><b>L2 recorded:</b> Text→Image Recall@5 — BM25 0.825, hybrid 0.782, dual encoder 0.662; Image→Text 0.970; Image→Image 0.905; 37 automated tests; synthetic 2,000-item catalogue. Similarity scores are ranking scores, never probabilities.</p>
+<h3>My contribution &amp; reproducibility</h3>
+<p>Built end-to-end as a portfolio project: catalogue generation, dual-encoder training (InfoNCE), IVF index, BM25/hybrid baselines, FastAPI + Streamlit, Docker, CI, 37 tests.</p>
+<p><span class="badge">PRIVATE CODE</span> The repository is private, so it is <b>not linked</b> here. The system runs locally (L5); no live demo or real-catalogue performance is claimed.</p></section>
+<section class="section closing"><p class="kicker">Next</p><h2>Understand workplace patterns. Support people.</h2><p>Next: SkillForge AI — people analytics with fairness guardrails and a precision problem stated plainly.</p>
+<div class="cta center"><a class="btn primary" href="staff-retention.html">Next project: SkillForge</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main>
+<footer>Asjath Ahamed · Applied AI • Machine Learning • MLOps · Recorded results, simulations and limits are labelled on this page — nothing here is presented as a live model unless it says so.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{if(localStorage.theme)root.dataset.theme=localStorage.theme}catch(e){}
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.theme=root.dataset.theme}catch(e){}};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: BM25 0.825 beats dual encoder 0.662 on text; image\u2192text 0.970; 37 tests; synthetic catalogue.", "engineer": "Engineer mode: InfoNCE dual encoder, IVF index, hybrid 0.782, similarity is not a probability."};
+const modeSel=$('#mode');try{modeSel.value=localStorage.mode||'explore'}catch(e){}
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]||modes.explore);try{localStorage.mode=modeSel.value}catch(e){}};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>Every product's words and picture are translated into numbers on one shared map. Your typed words or photo land on the same map, and the nearest products are shown first.</p>", "technical": "<h3>Technical</h3><p>Dual text/image encoders trained with InfoNCE over a synthetic 2,000-item catalogue; IVF approximate nearest-neighbour index; BM25 and hybrid reranking baselines. Exact-item Recall@5: text\u2192image BM25 0.825, hybrid 0.782, encoder 0.662; image\u2192text 0.970; image\u2192image 0.905. FastAPI /search/* + Streamlit locally; 37 tests.</p>", "advanced": "<h3>Advanced</h3><p>Synthetic pairs share generator structure, inflating image-side Recall@5. Exact-item recall ignores near-duplicate relevance a shopper would accept. Similarity is an uncalibrated ranking score. Production needs real catalogue data, hard-negative mining, per-query routing between BM25 and encoder, and a CLIP-scale backbone \u2014 designed here but not run, so unclaimed.</p>"};
+function showLevel(k){const el=$('#explain');if(el)el.innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+const ROWS=[["Text\u2192Image BM25", 82.5, "0.825"], ["Text\u2192Image hybrid", 78.2, "0.782"], ["Text\u2192Image dual encoder", 66.2, "0.662"], ["Image\u2192Text encoder", 97.0, "0.970"], ["Image\u2192Image encoder", 90.5, "0.905"]];
+const chart=$('#chart');
+if(chart){chart.innerHTML=ROWS.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${r[1]}%"></div></div><b>${r[2]}</b></div>`).join('');}
+
+// L3 simulation tiles (fictional, illustrative similarities)
+const Q={
+words:{note:'Simulated ranking for typed words. In the recorded evaluation, BM25 keywords (0.825) beat the encoder (0.662) at exactly this task.',tiles:[['👟','Red runner','sim. 0.91',1],['👟','Red trainer','sim. 0.84',0],['🥾','Red boot','sim. 0.71',0]]},
+image:{note:'Simulated ranking for a photo query — where the recorded encoder is strongest (image→image Recall@5 0.905).',tiles:[['👟','Red runner','sim. 0.93',1],['👟','Coral runner','sim. 0.86',0],['👟','Red trainer','sim. 0.80',0]]},
+blue:{note:'Refinement keeps the shape, swaps the colour attribute. Illustrative only — no live model produced this order.',tiles:[['👟','Blue runner','sim. 0.90',1],['👟','Navy trainer','sim. 0.83',0],['👟','Red runner','sim. 0.62',0]]}};
+function showQ(k){const q=Q[k];$('#prism-tiles').innerHTML=q.tiles.map(t=>`<div class="tile${t[3]?' hit':''}"><div class="shape">${t[0]}</div><b>${t[1]}</b><span>${t[2]} · similarity, not probability</span></div>`).join('');
+ $('#prism-note').textContent=q.note;$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));}
+$$('[data-q]').forEach(b=>b.onclick=()=>showQ(b.dataset.q));showQ('words');
+</script></body></html>

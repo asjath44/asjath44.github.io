@@ -1,0 +1,101 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CURATE AI — Different people. Different recommendations. | Asjath Ahamed</title><meta name="description" content="Hybrid recommender: popularity, collaborative filtering, SVD and content signals blended, evaluated on synthetic users and items.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--acc:#E8C87A;--acc2:#C9A24B}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--acc)} .badge{color:var(--acc)} th{color:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14}
+.hero{min-height:82vh}.sig{position:relative;border-radius:28px;padding:32px;min-height:340px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range],.demo-grid select{width:100%;margin-top:6px}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:14px 0}
+.bar-track{height:26px;background:var(--bg2);border-radius:8px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px;transition:width .7s ease}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.legend span{border:1px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:14px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--acc)}
+.muted{color:var(--muted)} .warn{color:var(--amber)} code{font-family:"JetBrains Mono",monospace}
+.pulse-line{height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);background-size:200% 100%;animation:flow 3.2s linear infinite;margin:22px 0}
+@keyframes flow{to{background-position:-200% 0}}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.shelf span{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--bg2);border:1px solid var(--border);transition:transform .5s ease,opacity .5s ease}.shelf span.hot{border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 55%,transparent)}@media(max-width:560px){.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.sig{min-height:260px}.bar-row{grid-template-columns:1fr 80px}.bar-row span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pulse-line,.shelf span{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> CURATE AI · Hybrid Recommendation System</p>
+<h1>Different people. <span class="grad">Different recommendations.</span></h1><p class="sub">One shop, many tastes. CURATE blends several recommendation signals so each customer sees a different shelf — and a brand-new customer still gets something sensible.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">Compare two customers</a><a class="btn" href="#evidence">See the evidence</a></div>
+<p><span class="badge">L3 · SIMULATION</span><span class="badge">L5 · ILLUSTRATIVE SHELF</span><span class="badge">PRIVATE CODE</span><span class="badge">NOT LIVE</span></p><div class="stats"><div><b>0.0962</b><span>hybrid NDCG@10</span></div><div><b>0.0308</b><span>popularity NDCG@10</span></div><div><b>3.1×</b><span>vs popularity</span></div><div><b>31</b><span>tests</span></div></div></div>
+<div class="sig" aria-label="Signature animation: product shelf tiles reshuffling for different customers"><h3>One catalogue, many shelves</h3><p class="muted">Illustrative tiles — watch the shelf re-order per customer</p>
+<div class="shelf" aria-hidden="true"></div><div class="pulse-line" aria-hidden="true"></div>
+<p class="muted" id="sig-who">Showing: the runner's shelf</p>
+<p><span class="badge">L5 · ILLUSTRATIVE</span> <span class="badge">SYNTHETIC 3,000 USERS · 800 ITEMS</span></p></div></section>
+<section class="section"><p class="kicker">Real-world story</p><h2>The bestseller list is the same for everyone</h2><p class="lead">A runner and a home cook open the same store. Show both the bestseller list and you waste the runner's screen on cookware and the cook's on racing shoes. Personalisation is not decoration — it is the difference between a shelf that fits and one that ignores you.</p>
+<p>CURATE combines what similar customers liked, what the items themselves are like, and what is popular overall — then diversifies the list so it is not ten near-identical products.</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · honestly labelled</p><h2>Two customers, two shelves</h2>
+<div class="legend" aria-label="Demo level legend"><span><b>L2</b> recorded / precomputed result</span><span><b>L3</b> interactive simulation</span><span><b>L5</b> illustrative example</span><span class="warn">Nothing on this page is a live model.</span></div>
+<p class="lead"><span class="badge">L5 · ILLUSTRATIVE EXAMPLE</span> <span class="badge">L3 · SIMULATION</span> These shelves are illustrative examples built to show the idea on a sample catalogue — they are <b>not</b> live model output. The measured result is the NDCG table below.</p>
+<div class="choices" role="group" aria-label="Choose a customer">
+<button data-cust="runner" aria-pressed="true">🏃 The runner</button><button data-cust="cook" aria-pressed="false">🍳 The home cook</button>
+<button data-cust="new" aria-pressed="false">✨ Brand-new customer (cold start)</button></div>
+<div class="demo-grid"><div class="card"><p class="kicker">What we know</p><p id="cust-know"></p></div>
+<div class="card" aria-live="polite"><p class="kicker">Their top shelf (illustrative)</p><ol id="cust-list"></ol><p class="muted" id="cust-why"></p></div></div></section>
+<section class="section"><p class="kicker">Three levels</p><h2>Simple, technical, advanced</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+<section class="section" id="evidence"><p class="kicker">Evidence</p><h2>Hybrid beats the bestseller list</h2>
+<div id="chart" role="img" aria-label="Bar chart: hybrid NDCG at 10 of 0.0962 versus popularity 0.0308"></div><p class="note" id="chart-note">NDCG@10 on synthetic data (3,000 users, 800 items). Bars scaled ×1000 for readability. Higher is better; 1.0 would be a perfect ranking.</p>
+<div class="tablewrap"><table><thead><tr><th>Approach</th><th>Signal used</th><th>NDCG@10</th><th>Note</th></tr></thead><tbody>
+<tr><td><b>Hybrid + MMR</b></td><td>CF + SVD + content + popularity, diversified</td><td><b>0.0962</b></td><td>Best measured; 3.1× popularity</td></tr>
+<tr><td>Popularity</td><td>Global bestsellers, same for everyone</td><td>0.0308</td><td>The baseline to beat</td></tr>
+<tr><td>Item-CF / SVD / content</td><td>Each signal alone</td><td>—</td><td>Implemented and compared in project; hybrid won</td></tr></tbody></table></div><p>Honest reading: 0.0962 is a weak absolute ranking score — synthetic shoppers are hard to predict. The defensible claim is relative: personalisation tripled ranking quality over showing everyone the same list, under identical evaluation.</p></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>Personalised, or safe and popular?</h2>
+<p class="note"><span class="badge">L3 · INTERACTIVE SIMULATION</span> Slide the blend between popularity and personalisation. The curve is an illustrative simulation anchored at the two measured endpoints — intermediate points were not measured.</p><div class="demo-grid"><div class="card"><label>Personalisation weight <b id="wi-v">100%</b><input id="wi" type="range" min="0" max="100" value="100"></label>
+<p class="muted">0% = pure bestsellers · 100% = full hybrid</p></div>
+<div class="card" aria-live="polite"><p class="kicker">Illustrative NDCG@10</p><div class="big" id="wi-out">0.0962</div><p class="muted" id="wi-note">Measured endpoint: full hybrid.</p></div></div></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2><div class="lifecycle"><span>Interactions</span><span>Item-CF</span><span>SVD factors</span><span>Content match</span><span>Hybrid blend</span><span>MMR diversity</span><span>Shelf</span></div>
+<div class="grid3"><article class="card"><h3>Collaborative filtering</h3><p>Customers who liked what you liked also liked… Item-CF and SVD factorisation capture taste patterns no product description contains.</p></article><article class="card"><h3>Content similarity</h3><p>Item attributes match your history directly — and keep working for brand-new items with no interactions yet.</p></article><article class="card"><h3>MMR re-ranking</h3><p>Maximal Marginal Relevance trades a little relevance for variety, so the shelf is not ten copies of the same shoe.</p></article></div></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why I built it this way</h2><div class="grid3"><article class="card"><h3>Hybrid over single signal</h3><p>Each signal fails somewhere: CF dies on new items, content misses taste, popularity ignores the person. Blending covers the gaps.</p></article><article class="card"><h3>Cold start is a first-class path</h3><p>A dedicated <code>/cold-start</code> route serves popular-but-diverse picks until the first interactions arrive, instead of an empty shelf.</p></article><article class="card"><h3>Diversity on purpose</h3><p>A perfectly relevant but monotonous list underperforms in real stores; MMR makes variety an explicit objective.</p></article></div></section>
+<section class="section"><p class="kicker">Failure lab</p><h2>Where this fails</h2><div class="grid3"><article class="card"><h3>Synthetic shoppers</h3><p>3,000 invented users and 800 items. Real taste, seasonality and price sensitivity are untested.</p></article><article class="card"><h3>No online A/B</h3><p>Offline NDCG cannot prove sales lift. Feedback loops and position bias only appear with real traffic.</p></article><article class="card"><h3>Low absolute NDCG</h3><p>0.0962 means most top-10 slots still miss. Sparse synthetic data is part of it — and part of the honest result.</p></article></div></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>What was actually tested</h2><p>31 automated tests; offline NDCG@10 evaluation on synthetic data (3,000 users, 800 items): hybrid 0.0962 vs popularity 0.0308. No online experiment was run, so no real shopping lift is claimed.</p>
+<h3>My contribution</h3><p>Built end-to-end as a portfolio project: popularity/CF/SVD/content recommenders, hybrid blending, MMR diversity, cold-start handling, Streamlit app, FastAPI service, Docker and CI.</p><h3>Reproducibility</h3><p><span class="badge">PRIVATE CODE</span> This repository is private, so there is deliberately <b>no public link</b> here. Locally it runs as a Streamlit app + FastAPI service over script-generated synthetic data; the metrics above are the recorded evaluation.</p></section>
+<section class="section closing"><p class="kicker">Next project</p><h2>Can you spot the defect before AI does?</h2><p>Next in the portfolio: OPTISCAN — factory quality inspection with Grad-CAM heatmaps.</p>
+<div class="cta center"><a class="btn primary" href="index.html#projects">Back to featured projects</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main><footer>Asjath Ahamed · CURATE AI · Illustrative shelves and simulation are labelled; code is private, so no repo link.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+if(localStorage.theme)root.dataset.theme=localStorage.theme;
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.theme=root.dataset.theme};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: hybrid NDCG@10 0.0962 vs popularity 0.0308, cold start, 31 tests, private code.", "engineer": "Engineer mode: item-CF + SVD + content hybrid, MMR diversity, offline NDCG only \u2014 no A/B."};const modeSel=$('#mode');modeSel.value=localStorage.mode||'explore';
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]);localStorage.mode=modeSel.value};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>CURATE looks at what you liked, what people with similar taste liked, and what each product is like \u2014 then mixes those clues into your personal shelf. New here? It starts with popular, varied picks and learns fast.</p>", "technical": "<h3>Technical</h3><p>Signals: popularity baseline, item-based collaborative filtering, SVD matrix factorisation and content similarity, blended into a hybrid score, then MMR re-ranking for diversity. Evaluated offline with NDCG@10 on synthetic data (3,000 users, 800 items): hybrid 0.0962 vs popularity 0.0308. FastAPI endpoints include <code>/recommend</code> and <code>/cold-start</code>.</p>", "advanced": "<h3>Advanced</h3><p>NDCG@10 of 0.0962 is low in absolute terms \u2014 synthetic interactions are sparse and noisy, so treat the 3.1\u00d7 lift over popularity as the signal, not the absolute value. Offline NDCG does not prove online lift: position bias, feedback loops and catalogue churn need an A/B test this project does not have. Cold-start quality depends entirely on content metadata quality.</p>"};
+function showLevel(k){$('#explain').innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+$('#chart').innerHTML=[["Hybrid (CURATE)", 96, "0.0962"], ["Popularity only", 31, "0.0308"]].map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar" style="width:${r[1]}%"></div></div><b class="metric">${r[2]}</b></div>`).join('');
+
+const CUST={runner:{know:'Bought trail shoes and a GPS watch; browses running gear weekly.',items:['Carbon racing shoes','Trail running vest','GPS watch strap','Energy gels (12-pack)','Compression socks'],why:'Why: similar runners bought these; content matches running. Cookware is nowhere near the top.',tiles:['👟','⌚','🎽','🧦','🥤','🎧','🧢','🔦'],who:"Showing: the runner's shelf"},
+cook:{know:'Bought a cast-iron pan and chef knife; browses recipes and bakeware.',items:['Cast-iron skillet','Japanese chef knife','Sourdough starter kit','Spice sampler','Bamboo chopping board'],why:'Why: similar cooks bought these; content matches kitchen. Racing shoes do not appear.',tiles:['🍳','🔪','🍞','🧂','🥘','☕','🍰','🥄'],who:"Showing: the home cook's shelf"},
+new:{know:'Nothing yet — first visit, no history. This is the cold-start problem.',items:['Bestselling headphones','Popular water bottle','Top-rated backpack','Trending desk lamp','Crowd-favourite snack box'],why:'Why: popular picks across varied categories (MMR diversity), so the first click teaches us the most.',tiles:['🎧','🎒','💡','👟','🍳','⌚','📚','🧴'],who:'Showing: cold-start shelf — popular and varied'}};
+function showCust(k){const c=CUST[k];$('#cust-know').textContent=c.know;
+$('#cust-list').innerHTML=c.items.map(i=>'<li>'+i+'</li>').join('');$('#cust-why').textContent=c.why;
+$('.shelf').innerHTML=c.tiles.map((t,i)=>'<span class="'+(i<3?'hot':'')+'">'+t+'</span>').join('');
+$('#sig-who').textContent=c.who;
+$$('[data-cust]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cust===k))}
+$$('[data-cust]').forEach(b=>b.onclick=()=>showCust(b.dataset.cust));showCust('runner');
+function wi(){const w=+$('#wi').value;$('#wi-v').textContent=w+'%';
+ const v=0.0308+(0.0962-0.0308)*Math.sqrt(w/100);
+ $('#wi-out').textContent=v.toFixed(4);
+ $('#wi-note').textContent=w===0?'Measured endpoint: popularity only (0.0308).':w===100?'Measured endpoint: full hybrid (0.0962).':'Illustrative interpolation — this blend was not measured.'}
+$('#wi').addEventListener('input',wi);wi();
+
+</script></body></html>

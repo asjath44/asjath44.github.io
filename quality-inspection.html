@@ -1,0 +1,133 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPTISCAN — Can you spot the defect before AI does? | Asjath Ahamed</title><meta name="description" content="CNN quality inspection on synthetic images: accuracy 0.9981, macro-F1 0.9981 (n=540), Grad-CAM IoU 0.317, heavy-noise F1 0.575. Private code.">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--accent:#58D9F9;--accent2:#FF8A3D}
+.kicker{color:var(--accent)} .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07101f}
+.badge{color:var(--accent)} th{color:var(--accent)}
+.phero{min-height:82vh}
+.visual{position:relative;border-radius:28px;min-height:360px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,#081225,#131925);box-shadow:0 30px 80px #0009;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;color:#eaf6ff}
+[data-theme=light] .visual{color:#eaf6ff}
+.visual .vlabel{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.visual .vbig{font-family:Manrope;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+input[type=range]{width:100%} input[type=text],select{font:inherit}
+.tablewrap{overflow-x:auto;margin:16px 0} table{border-collapse:collapse;width:100%;min-width:620px} th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0} summary{cursor:pointer;font-weight:700}
+.bar-btn{display:grid;grid-template-columns:minmax(140px,220px) 1fr 84px;gap:14px;align-items:center;width:100%;text-align:left;margin:12px 0;background:none;border:0;padding:6px;border-radius:12px}
+.bar-btn span{color:var(--muted);font-size:14px}.bar-btn b{font-family:"JetBrains Mono",monospace;font-size:14px;text-align:right}
+.bar-track{height:22px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:999px;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s ease}
+.bar-btn[aria-pressed=true]{outline:2px solid var(--accent)}
+.decision{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,44px);color:var(--accent);line-height:1.1}
+.src{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--bg2);transition:.3s}
+.src.hl{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.cite{color:var(--accent);font-weight:800;background:none;border:0;padding:0 2px;cursor:pointer}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--bg2)}
+.step .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#07101f;font-weight:800}
+.step.done{border-color:var(--green)} .step.blocked{border-color:var(--red)}
+.meter{height:18px;border-radius:999px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.visual{min-height:260px}.bar-btn{grid-template-columns:1fr 76px}.bar-btn span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.sig,.sig *{animation:none!important;transition:none!important}}
+.plate{position:absolute;inset:44px 12% auto;height:190px;border-radius:18px;background:linear-gradient(145deg,#3a4a63,#1c2739);border:2px solid #58d9f966}.plate:before,.plate:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#0b1220;border:3px solid #8fb8d8}.plate:before{top:16px;left:16px}.plate:after{bottom:16px;right:16px}.scratchline{position:absolute;left:22%;top:58%;width:52%;height:5px;border-radius:3px;background:var(--accent2);transform:rotate(-14deg);box-shadow:0 0 14px var(--accent2)}.scanline{position:absolute;left:12%;right:12%;top:44px;height:4px;background:var(--accent);box-shadow:0 0 18px var(--accent);animation:scanY 3.4s ease-in-out infinite}@keyframes scanY{0%,100%{transform:translateY(0)}50%{transform:translateY(186px)}}
+.part{position:relative;height:300px;border-radius:20px;background:linear-gradient(145deg,#3a4a63,#1c2739);border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);overflow:hidden}
+.part .bolt{position:absolute;width:26px;height:26px;border-radius:50%;background:#0b1220;border:4px solid #8fb8d8}
+.part .flaw{position:absolute;left:24%;top:60%;width:50%;height:6px;border-radius:3px;background:var(--accent2);transform:rotate(-14deg);box-shadow:0 0 12px var(--accent2)}
+.heat{position:absolute;inset:0;background:radial-gradient(circle at 48% 58%,#ff3b30cc 0 12%,#ff8a3d99 22%,#ffd60a55 36%,transparent 55%);opacity:0;transition:opacity .2s;pointer-events:none}
+.part .grid{position:absolute;inset:0;background:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:36px 36px}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage"><svg class="monogram" viewBox="0 0 48 48" role="img" aria-label="AA monogram"><defs><linearGradient id="aa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#789BFF"/><stop offset=".55" stop-color="#A78BFA"/><stop offset="1" stop-color="#58D9F9"/></linearGradient></defs><path d="M6 40 L20 8 L27 24 L20 40 Z" fill="none" stroke="url(#aa-g)" stroke-width="3.2" stroke-linejoin="round"/><path d="M21 40 L35 8 L42 40 L35 40 L31.5 30 L26 30" fill="none" stroke="url(#aa-g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><circle cx="24" cy="24" r="3" fill="#58D9F9"/></svg><span class="logo-text">Asjath Ahamed</span></a>
+<nav aria-label="Main"><a href="index.html">← Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero phero"><div>
+<p class="pill"><span class="dot"></span> OPTISCAN · Factory Quality Inspection</p>
+<h1>Can you spot the defect <span class="grad">before AI does?</span></h1><p class="sub">Six defect classes, one camera, and a heatmap that must point at the real flaw. Guess first — then check where the model was looking.</p>
+<p class="mode-note" data-mode-text></p>
+<div class="cta"><a class="btn primary" href="#demo">Guess the defect</a><span class="btn" aria-disabled="true">Private code — not linked</span></div>
+<p><span class="badge">LEVEL 3 · ILLUSTRATION + SIMULATION</span><span class="badge">LEVEL 5 · RUNS LOCALLY</span><span class="badge">PRIVATE CODE</span></p>
+<div class="stats"><div><b>0.9981</b><span>accuracy (synthetic)</span></div><div><b>0.9981</b><span>macro-F1 (synthetic)</span></div><div><b>540</b><span>test images</span></div><div><b>0.317</b><span>Grad-CAM IoU</span></div></div>
+</div><div class="visual sig" aria-hidden="true"><div class="plate"><div class="scratchline"></div></div><div class="scanline"></div><span class="vlabel">CSS ILLUSTRATION · NOT A SCREENSHOT</span><span class="vbig">Pass, review, or reject?</span><span>Heatmap must point at the flaw.</span></div></section>
+
+<section class="section"><p class="kicker">Real-world story</p><h2>One scratched part can stop a line</h2><p class="lead">On a factory line, an inspector gets a second per part. Miss a crack and a faulty product ships; reject good parts and the line bleeds money. A camera model can help — if it is looking at the right place.</p><p>OPTISCAN classifies parts into <b>ok, scratch, dent, crack, stain, missing</b> with a PyTorch CNN, and uses <b>Grad-CAM</b> to show where it looked. On synthetic test images it scores <b>accuracy 0.9981</b> — and under heavy noise, F1 falls to <b>0.575</b>. Both numbers belong on this page.</p></section>
+
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · Level 3 illustration + heatmap simulation</p><h2>Guess first, then reveal</h2>
+<p class="lead">The part below is a <b>CSS-drawn illustration, not a screenshot</b> and not a model input. Your guess is checked against the illustrated flaw, and the heatmap slider is a <b>simulation</b> (Level 3) of how Grad-CAM overlay review works — no live inference runs here. The real system runs locally (Level 5); its code is private and not linked.</p>
+<div class="demo-grid"><div class="card"><p class="kicker">Illustrated part — what do you see?</p>
+<div class="part" role="img" aria-label="Illustration of a metal plate with an orange diagonal scratch across the lower half"><div class="grid"></div><span class="bolt" style="top:18px;left:18px"></span><span class="bolt" style="top:18px;right:18px"></span><span class="bolt" style="bottom:18px;left:18px"></span><span class="bolt" style="bottom:18px;right:18px"></span><div class="flaw"></div><div class="heat" id="heat"></div></div>
+<label>Heatmap overlay (simulation) <b id="heat-v">0%</b><input id="heat-range" type="range" min="0" max="100" value="0" aria-label="Heatmap overlay opacity"></label></div>
+<div class="card"><p class="kicker">Your call</p>
+<div class="choices" role="group" aria-label="Guess the defect class">
+<button data-guess="ok">ok</button><button data-guess="scratch">scratch</button><button data-guess="dent">dent</button><button data-guess="crack">crack</button><button data-guess="stain">stain</button><button data-guess="missing">missing</button></div>
+<div aria-live="polite" id="guess-out"><p class="note">Pick a class before touching the heatmap slider — inspectors do not get the answer first.</p></div>
+<button id="guess-reset">Reset</button></div></div></section>
+
+<section class="section"><p class="kicker">Result explanation</p><h2>Three levels</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+
+<section class="section"><p class="kicker">Interactive graph</p><h2>Near-perfect clean, fragile noisy</h2><p class="lead">Different metrics, labelled individually — do not compare them as one scale. Tap a bar.</p>
+<div class="card"><button class="bar-btn" data-bar aria-pressed="true" data-note="Accuracy 0.9981 on 540 synthetic test images. Clean, controlled, synthetic — the easiest version of the problem."><span>Accuracy (clean synthetic)</span><span class="bar-track"><span class="bar-fill" style="width:99.81%"></span></span><b>0.9981</b></button><button class="bar-btn" data-bar aria-pressed="false" data-note="Macro-F1 0.9981: all six classes (ok/scratch/dent/crack/stain/missing) perform evenly on clean synthetic data."><span>Macro-F1 (clean synthetic)</span><span class="bar-track"><span class="bar-fill" style="width:99.81%"></span></span><b>0.9981</b></button><button class="bar-btn" data-bar aria-pressed="false" data-note="Heavy-noise F1 0.575: add strong image noise and performance collapses. This is the number a factory engineer would ask about."><span>F1 under heavy noise</span><span class="bar-track"><span class="bar-fill" style="width:57.5%"></span></span><b>0.575</b></button><button class="bar-btn" data-bar aria-pressed="false" data-note="Grad-CAM IoU 0.317: the heatmap overlaps the true defect region only modestly. Right answer, imprecise evidence."><span>Grad-CAM IoU (localisation)</span><span class="bar-track"><span class="bar-fill" style="width:31.7%"></span></span><b>0.317</b></button><p class="note" id="chart-note" aria-live="polite"></p></div>
+<details class="card"><summary>Chart data as a table (accessible alternative)</summary><div class="tablewrap"><table><thead><tr><th>Metric</th><th>Score</th><th>Data</th></tr></thead><tbody><tr><td>Accuracy</td><td>0.9981</td><td>Synthetic test, n=540</td></tr><tr><td>Macro-F1</td><td>0.9981</td><td>Synthetic test, n=540</td></tr><tr><td>F1, heavy noise</td><td>0.575</td><td>Synthetic, heavy-noise condition</td></tr><tr><td>Grad-CAM IoU</td><td>0.317</td><td>Synthetic defect regions</td></tr></tbody></table></div></details></section>
+
+<section class="section"><p class="kicker">What-if</p><h2>What if the factory gets dusty?</h2><p><span class="badge">LEVEL 2 · RECORDED ENDPOINTS</span> Only the two measured conditions are shown — no invented in-between curve.</p>
+<div class="choices" role="group" aria-label="Noise condition"><button data-noise="clean" aria-pressed="true">Clean images</button><button data-noise="heavy" aria-pressed="false">Heavy noise</button></div>
+<div class="card" aria-live="polite"><p class="kicker">Recorded result</p><div class="decision" id="noise-out">F1 0.9981</div><p class="note" id="noise-note"></p></div></section>
+
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2>
+<div class="lifecycle"><span>Part image</span><span>CNN classification (6 classes)</span><span>Grad-CAM heatmap</span><span>Pass / review / reject</span><span>Inspector overrule</span></div>
+<div class="grid3"><article class="card"><h3>CNN + classical baseline</h3><p>A HOG + SVM baseline is implemented alongside the CNN, so the deep model has to earn its complexity.</p></article><article class="card"><h3>Heatmap as evidence</h3><p>Grad-CAM shows where the model looked. IoU against the true defect region turns “trust me” into a measurable claim — 0.317, with room to improve.</p></article><article class="card"><h3>Human in the loop</h3><p>Pass / review / reject routing keeps uncertain parts with a human inspector instead of forcing a binary call.</p></article></div></section>
+
+<section class="section"><p class="kicker">Engineering decisions</p><h2>Choices, and why</h2>
+<div class="grid3"><article class="card"><h3>Synthetic data, stated loudly</h3><p>No real factory images were available. Synthetic data proves the pipeline; it cannot prove line performance, and the page says so.</p></article><article class="card"><h3>Macro-F1, not just accuracy</h3><p>A rare crack class matters more than common ok parts. Macro-F1 weights every class equally.</p></article><article class="card"><h3>Private code, public evidence</h3><p>The repository is private and not linked. Metrics, robustness results and failure analysis are shown here instead.</p></article></div></section>
+
+<section class="section"><p class="kicker">The Failure Lab</p><h2>Where this fails</h2>
+<div class="grid3"><article class="card"><h3>Heavy noise collapse</h3><p>F1 falls from 0.9981 (clean) to 0.575 under heavy noise. Dust, glare and camera shift are normal in factories — robustness augmentation is the priority fix.</p></article><article class="card"><h3>Weak localisation</h3><p>Grad-CAM IoU 0.317: the model often decides from a broader region than the defect itself. Right label, fuzzy evidence.</p></article><article class="card"><h3>Synthetic-to-real gap</h3><p>Real defect accuracy is unconfirmed. Real images, real lighting and a real line trial are required before any production claim.</p></article></div>
+<p class="limit">Limits: synthetic images only; no real factory data, camera line, or deployment. Clean-data scores must not be quoted without the noise result.</p></section>
+
+<section class="section"><p class="kicker">Evaluation</p><h2>Evidence, with baselines</h2>
+<div class="tablewrap"><table><thead><tr><th>Dataset</th><th>Split / evaluation set</th><th>Baseline</th><th>System</th><th>Metrics</th></tr></thead><tbody><tr><td>Synthetic images, 6 classes (ok/scratch/dent/crack/stain/missing); 3,600-image synthetic set</td><td>Held-out synthetic test, n=540</td><td>HOG + SVM classical baseline implemented — baseline score not reported in audit summary</td><td>PyTorch CNN + Grad-CAM</td><td>Accuracy 0.9981 · Macro-F1 0.9981 · Grad-CAM IoU 0.317 · Heavy-noise F1 0.575</td></tr></tbody></table></div>
+<p>Read it as: <b>the pipeline works and explains itself imperfectly; robustness is the open problem.</b> The noise result is not a footnote — it is the finding.</p>
+<h3>My contribution &amp; reproducibility</h3><p>Built end-to-end as a portfolio project: synthetic data generation, CNN + HOG/SVM baseline, Grad-CAM, noise-robustness evaluation, FastAPI (<code>/predict</code>) + Streamlit, Docker, CI, tests.</p><p><span class="badge">LEVEL 5 · RUNS LOCALLY</span> <b>Private code — not linked.</b> Reproduction path for reviewers: the recorded metrics, class list and failure analysis on this page.</p></section>
+
+<section class="section closing"><p class="kicker">Next project</p><h2>Would you approve this payment?</h2><p>Next: Sentinel AI, fraud detection with a live demo and a real-data benchmark.</p>
+<div class="cta center"><a class="btn primary" href="fraud-detection.html">Next: Sentinel AI →</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main>
+<footer>Asjath Ahamed · OPTISCAN · Illustration and heatmap simulation are labelled; private code is not linked</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}
+$('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light';try{localStorage.theme=h.dataset.theme}catch(e){}};
+const modes={explore:'Explore mode: simple words first — guess the defect, then check the heatmap.',recruiter:'Recruiter mode: CNN accuracy / macro-F1 0.9981 on synthetic n=540; Grad-CAM IoU 0.317; heavy-noise F1 0.575.',engineer:'Engineer mode: PyTorch CNN vs HOG/SVM baseline, 6 classes, Grad-CAM localisation IoU, noise robustness — synthetic data only.'};
+const modeSel=$('#mode');try{modeSel.value=localStorage.mode||'explore'}catch(e){}
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]||modes.explore);try{localStorage.mode=modeSel.value}catch(e){}};
+modeSel.onchange=setMode;setMode();
+const levels={simple:'<h3>Simple</h3><p>The camera learns what scratches, dents and cracks look like, names the flaw, and highlights the spot it used to decide — so a human can agree or overrule.</p>',technical:'<h3>Technical</h3><p>A PyTorch CNN classifies 6 classes (ok / scratch / dent / crack / stain / missing) on synthetic images, compared against a HOG + SVM classical baseline. Grad-CAM produces a class activation heatmap; its overlap with the true defect region is measured as IoU.</p>',advanced:'<h3>Advanced</h3><p>Accuracy and macro-F1 of 0.9981 on 540 synthetic test images indicate the synthetic classes are nearly separable — not that real factory defects are solved. Grad-CAM IoU 0.317 shows localisation is far weaker than classification: the model can be right for partly wrong reasons. Heavy-noise F1 0.575 is the deployment-relevant warning: lighting, dust and camera shift will dominate real performance.</p>'};
+const showLevel=k=>{$('#explain').innerHTML=levels[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))};
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+const barBtns=$$('[data-bar]');
+const showBar=b=>{barBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#chart-note').textContent=b.dataset.note};
+barBtns.forEach(b=>b.onclick=()=>showBar(b));if(barBtns[0])showBar(barBtns[0]);
+
+const heat=$('#heat'),hr=$('#heat-range');
+hr.oninput=()=>{heat.style.opacity=hr.value/100;$('#heat-v').textContent=hr.value+'%'};
+$$('[data-guess]').forEach(b=>b.onclick=()=>{const g=b.dataset.guess;
+$$('[data-guess]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#guess-out').innerHTML=g==='scratch'?
+'<div class="decision">SCRATCH — CORRECT</div><p>The illustrated flaw is a diagonal scratch. Now raise the heatmap slider: in the real system, Grad-CAM should light up along that line. Measured overlap on synthetic data is IoU 0.317 — helpful, not precise.</p>':
+'<div class="decision">IT WAS A SCRATCH</div><p>You guessed “'+g+'”. The illustrated flaw is the diagonal line across the plate. On clean synthetic images the CNN scores 0.9981 — under heavy noise, F1 drops to 0.575, and humans start winning again.</p>'});
+$('#guess-reset').onclick=()=>{$$('[data-guess]').forEach(x=>x.setAttribute('aria-pressed','false'));hr.value=0;hr.oninput();
+$('#guess-out').innerHTML='<p class="note">Pick a class before touching the heatmap slider — inspectors do not get the answer first.</p>'};
+const noise={clean:['F1 0.9981','Clean synthetic test images (n=540): accuracy and macro-F1 both 0.9981 across the six classes.'],
+heavy:['F1 0.575','Heavy-noise condition: F1 collapses to 0.575. Same model, same classes — image quality is the difference.']};
+function showNoise(k){$$('[data-noise]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.noise===k));
+$('#noise-out').textContent=noise[k][0];$('#noise-note').textContent=noise[k][1]}
+$$('[data-noise]').forEach(b=>b.onclick=()=>showNoise(b.dataset.noise));showNoise('clean');
+
+</script></body></html>

@@ -1,0 +1,104 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS AI — What happens when a good model goes bad? | Asjath Ahamed</title><meta name="description" content="Model monitoring and MLOps: drift detection, promotion gates, rejection of a bad model and retraining, on synthetic churn data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--acc:#2EE6A8;--acc2:#F5B942}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--acc)} .badge{color:var(--acc)} th{color:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14}
+.hero{min-height:82vh}.sig{position:relative;border-radius:28px;padding:32px;min-height:340px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range],.demo-grid select{width:100%;margin-top:6px}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:14px 0}
+.bar-track{height:26px;background:var(--bg2);border-radius:8px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px;transition:width .7s ease}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.legend span{border:1px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:14px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--acc)}
+.muted{color:var(--muted)} .warn{color:var(--amber)} code{font-family:"JetBrains Mono",monospace}
+.pulse-line{height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);background-size:200% 100%;animation:flow 3.2s linear infinite;margin:22px 0}
+@keyframes flow{to{background-position:-200% 0}}
+.drift-track{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#2ee6a8,#f5b942,#ff6577);margin:26px 0}.drift-dot{position:absolute;top:-5px;left:2%;width:24px;height:24px;border-radius:50%;background:var(--text);box-shadow:0 0 0 3px var(--bg);transition:left 1s ease}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.sig{min-height:260px}.bar-row{grid-template-columns:1fr 80px}.bar-row span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pulse-line,.drift-dot{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> ATLAS AI · Production MLOps &amp; Model Monitoring</p>
+<h1>What happens when a <span class="grad">good model goes bad?</span></h1><p class="sub">Models do not stay good. ATLAS watches a churn model for drift, blocks a bad replacement at the promotion gate, and retrains — with every step recorded.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">Replay the incident</a><a class="btn" href="#evidence">See the evidence</a></div>
+<p><span class="badge">L2 · RECORDED REPLAY</span><span class="badge">L3 · SIMULATION</span><span class="badge">PUBLIC CODE</span><span class="badge">NOT LIVE INFRASTRUCTURE</span></p><div class="stats"><div><b>0.005 → 0.574</b><span>drift PSI</span></div><div><b>0.6895</b><span>retrained AUC</span></div><div><b>0.6712</b><span>previous AUC</span></div><div><b>48</b><span>tests</span></div></div></div>
+<div class="sig" aria-label="Signature animation: drift signal rising from calm to alarm"><h3>Drift monitor · recorded values</h3><p class="muted">Population Stability Index (PSI), before → after the world changed</p>
+<div class="big" id="sig-psi">PSI 0.005</div><div class="pulse-line" aria-hidden="true"></div>
+<div class="drift-track" aria-hidden="true"><span class="drift-dot"></span></div>
+<p class="muted" id="sig-state">Calm: today's customers look like training customers.</p>
+<p><span class="badge">L2 · RECORDED</span> <span class="badge">SYNTHETIC CHURN DATA</span></p></div></section>
+<section class="section"><p class="kicker">Real-world story</p><h2>The model was fine on launch day</h2><p class="lead">A churn model ships and performs well. Months later, pricing changes, a new customer segment arrives, behaviour shifts — and the model is now scoring people unlike anyone it trained on. Nobody changed the model. The world changed around it.</p>
+<p>That is <b>drift</b>. Without monitoring, the first sign is lost customers. ATLAS is the safety system around the model: measure drift, gate every new model version, reject the bad ones, retrain, and keep a rollback path.</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · honestly labelled</p><h2>Replay the incident</h2>
+<div class="legend" aria-label="Demo level legend"><span><b>L2</b> recorded / precomputed result</span><span><b>L3</b> interactive simulation</span><span><b>L5</b> illustrative example</span><span class="warn">Nothing on this page is a live model.</span></div>
+<p class="lead"><span class="badge">L2 · RECORDED REPLAY</span> Step through the recorded incident from the project run. This page replays stored results — it does not run live infrastructure, and no Kubernetes or Terraform was ever applied.</p>
+<div class="choices" role="group" aria-label="Incident replay steps">
+<button data-step="0" aria-pressed="true">1 · Healthy</button><button data-step="1" aria-pressed="false">2 · Drift hits</button>
+<button data-step="2" aria-pressed="false">3 · Bad model rejected</button><button data-step="3" aria-pressed="false">4 · Retrained</button>
+<button id="replay">▶ Replay</button></div>
+<div class="card" aria-live="polite"><p class="kicker" id="step-k">Step 1 · Healthy</p><div class="big" id="step-big">PSI 0.005</div><p id="step-p">Incoming data matches training data. The serving model is trusted.</p></div></section>
+<section class="section"><p class="kicker">Three levels</p><h2>Simple, technical, advanced</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+<section class="section" id="evidence"><p class="kicker">Evidence</p><h2>Drift up, quality recovered</h2>
+<div id="chart" role="img" aria-label="Bar chart: drift PSI rising from 0.005 to 0.574; retrained AUC 0.6895 versus previous 0.6712"></div><p class="note" id="chart-note">Bars scaled for readability; PSI and AUC are different measures. All values from the recorded synthetic-churn run.</p>
+<div class="tablewrap"><table><thead><tr><th>Event (recorded)</th><th>Measure</th><th>Result</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Healthy serving</td><td>Drift PSI</td><td>0.005</td><td>Current data ≈ training data</td></tr>
+<tr><td>World changes</td><td>Drift PSI</td><td>0.574</td><td>Severe drift — alarm</td></tr>
+<tr><td>Candidate promotion</td><td>Gate checks</td><td>Bad model rejected</td><td>Gates stopped a worse model shipping</td></tr>
+<tr><td>After retraining</td><td>AUC</td><td>0.6895 vs 0.6712</td><td>Retrained model beats previous</td></tr></tbody></table></div><p>Honest reading: the AUC gain (+0.0183) is small and on synthetic data. The verified claim is narrower and stronger — monitoring caught drift, the gate rejected a bad model, retraining recovered quality. Production reliability is <b>not</b> claimed.</p></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>How sensitive should the alarm be?</h2>
+<p class="note"><span class="badge">L3 · INTERACTIVE SIMULATION</span> Move the PSI alarm threshold and see which recorded states would alarm. Teaching simulation over the two recorded PSI values — not a live monitor.</p><div class="demo-grid"><div class="card"><label>Alarm threshold (PSI) <b id="wi-v">0.25</b><input id="wi" type="range" min="0.01" max="0.60" step="0.01" value="0.25"></label>
+<p class="muted">Common convention: PSI &lt; 0.1 stable, 0.1–0.25 watch, &gt; 0.25 major shift.</p></div>
+<div class="card" aria-live="polite"><p class="kicker">Simulation result</p><p id="wi-out"></p></div></div></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2><div class="lifecycle"><span>Serve</span><span>Monitor drift</span><span>Alarm</span><span>Gate candidate</span><span>Canary / shadow</span><span>Promote or rollback</span></div>
+<div class="grid3"><article class="card"><h3>Registry + gates</h3><p>Every model version is registered. A candidate must pass quality gates before promotion — the recorded bad model failed and never served.</p></article><article class="card"><h3>Drift detection</h3><p>PSI/KS compare current feature distributions with the training reference, turning 'the world changed' into a number: 0.005 → 0.574.</p></article><article class="card"><h3>Safe rollout</h3><p>Canary and shadow patterns plus rollback mean a promoted model can be withdrawn quickly if live behaviour disagrees with offline scores.</p></article></div></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why I built it this way</h2><div class="grid3"><article class="card"><h3>Gates before promotion</h3><p>Cheaper to reject a bad model in the pipeline than to explain it to customers. The rejection is a feature, not a failure.</p></article><article class="card"><h3>Drift on inputs, not just outputs</h3><p>Labels arrive late (churn is known weeks later), so input drift is the early-warning signal available today.</p></article><article class="card"><h3>Examples labelled as examples</h3><p>Kubernetes/Terraform files show the intended shape but were never applied — claiming otherwise would be fake production experience.</p></article></div></section>
+<section class="section"><p class="kicker">Failure lab</p><h2>Where this fails</h2><div class="grid3"><article class="card"><h3>Synthetic churn</h3><p>Drift was scheduled into synthetic data, so detection was tested against a known shift. Real drift is messier and unlabelled.</p></article><article class="card"><h3>Modest AUC</h3><p>0.6895 is not a strong churn model. This project proves lifecycle machinery, not predictive excellence.</p></article><article class="card"><h3>Never deployed</h3><p>No real traffic, SLA or on-call. Alert fatigue, label delay and pipeline breaks are untested in production conditions.</p></article></div></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>What was actually tested</h2><p>48 automated tests cover the registry, gates, drift checks and serving API (FastAPI <code>/predict</code>, <code>/metrics</code>) on synthetic churn data. Verified: PSI 0.005 → 0.574 under injected drift, bad candidate rejected, retrained AUC 0.6895 vs 0.6712.</p>
+<h3>My contribution</h3><p>Built end-to-end as a portfolio project: monitoring, registry, promotion gates, canary/shadow and rollback patterns, Streamlit ops view, FastAPI serving, Docker and CI.</p><h3>Reproducibility</h3><p>Public code: <a href="https://github.com/asjath44/production-mlops-capstone" target="_blank" rel="noopener">github.com/asjath44/production-mlops-capstone ↗</a>. Run locally with the repo's demo/Streamlit entry points; data is synthetic and generated by script. Kubernetes/Terraform examples in the repo were <b>never applied</b>.</p></section>
+<section class="section closing"><p class="kicker">Next project</p><h2>When will the parcel actually arrive?</h2><p>Next in the portfolio: ParcelPulse — delivery-date prediction with an honest arrival window, benchmarked on real Olist data.</p>
+<div class="cta center"><a class="btn primary" href="index.html#projects">Back to featured projects</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main><footer>Asjath Ahamed · ATLAS AI · Recorded replay and simulation are labelled; no live infrastructure is claimed.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+if(localStorage.theme)root.dataset.theme=localStorage.theme;
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.theme=root.dataset.theme};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: drift PSI 0.005\u21920.574, bad model gate-rejected, 48 tests, public code.", "engineer": "Engineer mode: PSI/KS drift, registry gates, canary/shadow, rollback; k8s/Terraform never applied."};const modeSel=$('#mode');modeSel.value=localStorage.mode||'explore';
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]);localStorage.mode=modeSel.value};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>Think of the model as a weather forecast trained on last year's climate. ATLAS keeps checking whether today's weather still resembles that climate. When it stops matching, ATLAS raises the alarm, refuses to promote a worse replacement, and retrains on fresher data.</p>", "technical": "<h3>Technical</h3><p>Drift is measured with PSI (and KS in the project) between reference and current feature distributions. A model registry holds versions; promotion gates check candidate quality before canary/shadow rollout, with rollback available. In the recorded run PSI rose 0.005 \u2192 0.574, a deliberately bad candidate was rejected by the gates, and the retrained model scored AUC 0.6895 vs 0.6712 previously.</p>", "advanced": "<h3>Advanced</h3><p>PSI thresholds are conventions, not laws \u2014 0.574 is unambiguously large, but small-PSI drift can still hurt if it concentrates in a high-value segment. AUC 0.6895 on synthetic churn is modest; the point is the lifecycle machinery, not churn accuracy. Gates only catch what they measure: label delay, feedback loops and silent pipeline breaks need separate checks. Kubernetes/Terraform files are examples never applied \u2014 no production reliability is claimed.</p>"};
+function showLevel(k){$('#explain').innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+$('#chart').innerHTML=[["Drift PSI \u2014 before", 1, "0.005"], ["Drift PSI \u2014 after", 95, "0.574"], ["AUC \u2014 previous model", 67, "0.6712"], ["AUC \u2014 retrained", 69, "0.6895"]].map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar" style="width:${r[1]}%"></div></div><b class="metric">${r[2]}</b></div>`).join('');
+
+const STEPS=[['Step 1 · Healthy','PSI 0.005','Incoming data matches training data. The serving model is trusted.',2,'PSI 0.005','Calm: incoming customers look like training customers.'],
+['Step 2 · Drift hits','PSI 0.574','The customer mix shifted hard. PSI 0.574 is far beyond the usual 0.25 major-shift line — alarm raised.',92,'PSI 0.574','Alarm: the world no longer matches training data.'],
+['Step 3 · Bad model rejected','REJECTED','A candidate model was put through the promotion gates — and failed. It never served a single prediction.',92,'Gate: REJECT','The gate did its job: a worse model was stopped.'],
+['Step 4 · Retrained','AUC 0.6895','Retrained on fresher data: AUC 0.6895 vs 0.6712 for the previous model. Promoted through the same gates.',30,'AUC 0.6895','Recovered: retrained model beats the previous one.']];
+let timer=null;
+function showStep(i){const s=STEPS[i];$('#step-k').textContent=s[0];$('#step-big').textContent=s[1];$('#step-p').textContent=s[2];
+$('.drift-dot').style.left=s[3]+'%';$('#sig-psi').textContent=s[4];$('#sig-state').textContent=s[5];
+$$('[data-step]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.step===i))}
+$$('[data-step]').forEach(b=>b.onclick=()=>{clearInterval(timer);showStep(+b.dataset.step)});
+$('#replay').onclick=()=>{clearInterval(timer);let i=0;showStep(0);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){showStep(3);return}
+ timer=setInterval(()=>{i++;if(i>3){clearInterval(timer);return}showStep(i)},1600)};
+function wi(){const t=+$('#wi').value;$('#wi-v').textContent=t.toFixed(2);
+ $('#wi-out').innerHTML='At threshold <b>'+t.toFixed(2)+'</b>: healthy state (PSI 0.005) '+(0.005>=t?'<b class="warn">alarms — false alarm</b>':'stays quiet ✓')+'; drifted state (PSI 0.574) '+(0.574>=t?'<b>alarms ✓</b>':'<b class="warn">is missed — silent failure</b>')+'. '+(t<0.05?'Too sensitive: you would chase noise.':t>0.574?'Too lax: even severe drift passes.':'A workable setting for these two recorded states.')}
+$('#wi').addEventListener('input',wi);wi();showStep(0);
+
+</script></body></html>

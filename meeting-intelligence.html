@@ -1,0 +1,107 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECHOMIND — Turn conversations into decisions. | Asjath Ahamed</title><meta name="description" content="Meeting intelligence: speaker diarization, decision and action-item extraction with source sentences, evaluated on clean synthetic meetings. ASR is simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--acc:#A78BFA;--acc2:#FF7A6B}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--acc)} .badge{color:var(--acc)} th{color:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14}
+.hero{min-height:82vh}.sig{position:relative;border-radius:28px;padding:32px;min-height:340px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 55%),linear-gradient(145deg,var(--bg2),var(--surface));box-shadow:0 30px 80px #0006;overflow:hidden}
+.sig h3{margin-top:0}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+.demo-grid input[type=range],.demo-grid select{width:100%;margin-top:6px}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0}summary{cursor:pointer;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:14px 0}
+.bar-track{height:26px;background:var(--bg2);border-radius:8px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px;transition:width .7s ease}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.legend span{border:1px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:14px}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--acc)}
+.muted{color:var(--muted)} .warn{color:var(--amber)} code{font-family:"JetBrains Mono",monospace}
+.pulse-line{height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);background-size:200% 100%;animation:flow 3.2s linear infinite;margin:22px 0}
+@keyframes flow{to{background-position:-200% 0}}
+.wave{display:flex;gap:4px;align-items:center;height:110px;margin:20px 0}.wave span{flex:1;border-radius:99px;background:linear-gradient(180deg,var(--acc),var(--acc2));animation:eq 1.6s ease-in-out infinite}@keyframes eq{50%{transform:scaleY(.35)}}.src{border-radius:12px;padding:10px 14px;margin:8px 0;border:1px solid var(--border);transition:.3s}.src.hot{border-color:var(--acc2);background:color-mix(in srgb,var(--acc) 16%,transparent)}.act{display:block;width:100%;text-align:left;margin:8px 0}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.sig{min-height:260px}.bar-row{grid-template-columns:1fr 80px}.bar-row span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pulse-line,.wave span{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage">AA</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div>
+<p class="pill"><span class="dot"></span> ECHOMIND · Voice AI · Meeting Intelligence</p>
+<h1>Turn conversations <span class="grad">into decisions.</span></h1><p class="sub">Meetings end; decisions evaporate. ECHOMIND separates who spoke, then pulls out decisions and action items — each one clickable back to the exact sentence it came from.</p>
+<p class="mode-note" data-mode-text>Explore mode: simple words first, technical proof one click deeper.</p>
+<div class="cta"><a class="btn primary" href="#demo">Click an action item</a><a class="btn" href="#evidence">See the evidence</a></div>
+<p><span class="badge">L2 · RECORDED SAMPLE</span><span class="badge">L3 · ASR SIMULATION</span><span class="badge">PRIVATE CODE</span><span class="badge">NOT LIVE TRANSCRIPTION</span></p><div class="stats"><div><b>1.93%</b><span>diarization error (DER)</span></div><div><b>1.00</b><span>action/decision F1</span></div><div><b>27</b><span>tests</span></div><div><b>Clean</b><span>synthetic meetings</span></div></div></div>
+<div class="sig" aria-label="Signature animation: audio waveform bars in purple and coral"><h3>Who spoke, who owns what</h3><p class="muted">Waveform is illustrative — no audio is transcribed on this page</p>
+<div class="wave" aria-hidden="true"></div><div class="pulse-line" aria-hidden="true"></div>
+<p class="muted">Speakers separated · decisions extracted · actions owned</p>
+<p><span class="badge">L5 · ILLUSTRATIVE WAVEFORM</span> <span class="badge">ASR SIMULATED — LABELLED</span></p></div></section>
+<section class="section"><p class="kicker">Real-world story</p><h2>“Wait — who was doing that?”</h2><p class="lead">Every team knows the meeting after the meeting: someone remembers a decision differently, an action item has no owner, a deadline was “soon”. The conversation contained all of it — it just was not captured as structure.</p>
+<p>ECHOMIND turns a meeting transcript into speakers, decisions and owned action items, with every extracted item traceable to its source sentence. No source, no claim.</p></section>
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · honestly labelled</p><h2>Click an action — see its source</h2>
+<div class="legend" aria-label="Demo level legend"><span><b>L2</b> recorded / precomputed result</span><span><b>L3</b> interactive simulation</span><span><b>L5</b> illustrative example</span><span class="warn">Nothing on this page is a live model.</span></div>
+<p class="lead"><span class="badge">L2 · RECORDED SAMPLE TRANSCRIPT</span> A synthetic sample meeting. Click a decision or action item and its source sentence lights up. <b>Speech recognition in this project is simulated and labelled</b> — this page never transcribes real audio.</p>
+<div class="demo-grid"><div class="card"><p class="kicker">Sample transcript (synthetic)</p><div id="transcript"></div></div>
+<div class="card"><p class="kicker">Extracted — click to trace</p><div id="actions"></div>
+<p class="muted" aria-live="polite" id="trace-note">Select an item to highlight where it came from.</p></div></div></section>
+<section class="section"><p class="kicker">Three levels</p><h2>Simple, technical, advanced</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+<section class="section" id="evidence"><p class="kicker">Evidence</p><h2>Speaker word share in the sample</h2>
+<div id="chart" role="img" aria-label="Bar chart of words spoken per speaker in the sample transcript"></div><p class="note" id="chart-note"></p>
+<div class="tablewrap"><table><thead><tr><th>Measure</th><th>Result</th><th>Conditions</th><th>Honest limit</th></tr></thead><tbody>
+<tr><td>Diarization error rate (DER)</td><td>1.93%</td><td>Clean synthetic voices</td><td>Overlap/accents/noise untested</td></tr>
+<tr><td>Action/decision extraction F1</td><td>1.00</td><td>Clean synthetic transcripts</td><td>Real phrasing will break rules</td></tr>
+<tr><td>Speech recognition</td><td>Simulated</td><td>Labelled error channel</td><td>Not real ASR — never quoted as transcription</td></tr></tbody></table></div><p>Honest reading: perfect extraction F1 means the synthetic meetings are clean and the rules fit them — not that real meetings are solved. The traceability design (click → source) is the transferable idea.</p></section>
+<section class="section"><p class="kicker">What-if · L3 simulation</p><h2>What if transcription gets noisy?</h2>
+<p class="note"><span class="badge">L3 · INTERACTIVE SIMULATION</span> Slide simulated ASR word-error rate. Extraction quality curve is illustrative — anchored at the measured clean point (F1 1.00), not measured under noise.</p><div class="demo-grid"><div class="card"><label>Simulated ASR word errors <b id="wi-v">0%</b><input id="wi" type="range" min="0" max="40" value="0"></label>
+<p class="muted">Real ASR on messy meetings can exceed 20% word error.</p></div>
+<div class="card" aria-live="polite"><p class="kicker">Illustrative extraction F1</p><div class="big" id="wi-out">1.00</div><p class="muted" id="wi-note">Measured point: clean synthetic, F1 1.00.</p></div></div></section>
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2><div class="lifecycle"><span>Audio / transcript</span><span>VAD + MFCC</span><span>Diarization</span><span>Extraction</span><span>TextRank summary</span><span>Owned actions</span></div>
+<div class="grid3"><article class="card"><h3>Diarization</h3><p>Voice-activity detection plus MFCC speaker features answer “who spoke when” — DER 1.93% on clean synthetic voices.</p></article><article class="card"><h3>Extraction with sources</h3><p>Decisions and action items are extracted with owners/deadlines, each linked to its source sentence for verification.</p></article><article class="card"><h3>TextRank summary</h3><p>Extractive summarisation picks the meeting's own most central sentences — no invented wording.</p></article></div></section>
+<section class="section"><p class="kicker">Decisions &amp; trade-offs</p><h2>Why I built it this way</h2><div class="grid3"><article class="card"><h3>Traceability over fluency</h3><p>A fluent summary you cannot verify is a liability. Every extracted item clicks back to its sentence.</p></article><article class="card"><h3>Simulated ASR, labelled</h3><p>Faking a transcript pipeline would be easy and dishonest. The error channel is simulated and says so everywhere.</p></article><article class="card"><h3>Extractive, not generative</h3><p>TextRank quotes the meeting instead of paraphrasing it — safer for decisions and commitments.</p></article></div></section>
+<section class="section"><p class="kicker">Failure lab</p><h2>Where this fails</h2><div class="grid3"><article class="card"><h3>Clean synthetic voices</h3><p>No overlap, accents, mumbling or room echo. DER will rise sharply on real recordings.</p></article><article class="card"><h3>Rule-based extraction</h3><p>F1 1.00 fits authored phrasing. Indirect commitments (“maybe I could look…”) will be missed.</p></article><article class="card"><h3>No real ASR</h3><p>Transcription accuracy is entirely unproven; the simulated channel only tests downstream robustness.</p></article></div></section>
+<section class="section"><p class="kicker">Evaluation, contribution &amp; reproducibility</p><h2>What was actually tested</h2><p>27 automated tests; clean synthetic meetings: DER 1.93%, action/decision F1 1.00. Real speech accuracy is unconfirmed and not claimed; ASR is simulated throughout.</p>
+<h3>My contribution</h3><p>Built end-to-end as a portfolio project: VAD/MFCC diarization, decision/action extraction, TextRank summarisation, Streamlit app, FastAPI <code>/analyze/*</code>, Docker and CI.</p><h3>Reproducibility</h3><p><span class="badge">PRIVATE CODE</span> This repository is private, so there is deliberately <b>no public link</b> here. Locally it runs as a Streamlit app + FastAPI service on synthetic meetings/sample transcripts; the metrics above are the recorded evaluation.</p></section>
+<section class="section closing"><p class="kicker">Next project</p><h2>How much stock will tomorrow need?</h2><p>Next in the portfolio: HORIZON — demand forecasting with prediction intervals and inventory simulation.</p>
+<div class="cta center"><a class="btn primary" href="index.html#projects">Back to featured projects</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main><footer>Asjath Ahamed · ECHOMIND · ASR is simulated and labelled; this page never transcribes real audio. Code is private.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+if(localStorage.theme)root.dataset.theme=localStorage.theme;
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.theme=root.dataset.theme};
+const modes={"explore": "Explore mode: simple words first, technical proof one click deeper.", "recruiter": "Recruiter mode: DER 1.93%, extraction F1 1.00 clean synthetic, 27 tests, private code.", "engineer": "Engineer mode: VAD/MFCC diarization, rule extraction, TextRank; ASR simulated, not real."};const modeSel=$('#mode');modeSel.value=localStorage.mode||'explore';
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]);localStorage.mode=modeSel.value};
+modeSel.onchange=setMode;setMode();
+const EX={"simple": "<h3>Simple</h3><p>ECHOMIND listens to who is speaking, writes down the meeting, then highlights the important parts: what was decided, who promised to do what, and by when. Every highlight points back to the exact sentence.</p>", "technical": "<h3>Technical</h3><p>Voice-activity detection and MFCC features feed speaker diarization (DER 1.93% on clean synthetic meetings); rule-based extraction pulls decisions/action items (F1 1.00 clean synthetic); TextRank summarises. FastAPI <code>/analyze/*</code> endpoints. ASR is a simulated error channel, not a real speech recogniser.</p>", "advanced": "<h3>Advanced</h3><p>F1 1.00 and DER 1.93% are clean-synthetic numbers: distinct synthetic voices, no overlap, no accents, no room noise. Real meetings add crosstalk, disfluency and ASR errors that cascade into extraction. The simulated ASR channel tests robustness to transcription noise, but it is not evidence of real speech accuracy \u2014 that remains unconfirmed.</p>"};
+function showLevel(k){$('#explain').innerHTML=EX[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))}
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+$('#chart').innerHTML=[].map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar" style="width:${r[1]}%"></div></div><b class="metric">${r[2]}</b></div>`).join('');
+
+$('.wave').innerHTML=Array.from({length:36},(_,i)=>'<span style="height:'+(22+Math.round(68*Math.abs(Math.sin(i*1.7))))+'px;animation-delay:'+((i%9)*0.12)+'s"></span>').join('');
+const LINES=[['Priya','Thanks everyone. The launch date is the main thing today.'],
+['Arun','Testing finishes Thursday, so Friday launch still works for me.'],
+['Priya','Decision: we launch on Friday, with the smaller feature set.'],
+['Mei','I will prepare the release notes by Thursday evening.'],
+['Arun','I will run the final smoke tests on Friday morning.'],
+['Mei','And I will message the support team once we are live.']];
+const ACTS=[['📌 Decision: launch Friday, smaller feature set',2],['✅ Mei — release notes by Thursday evening',3],['✅ Arun — final smoke tests Friday morning',4],['✅ Mei — message support team once live',5]];
+$('#transcript').innerHTML=LINES.map((l,i)=>'<p class="src" id="src-'+i+'"><b>'+l[0]+':</b> '+l[1]+'</p>').join('');
+$('#actions').innerHTML=ACTS.map((a,i)=>'<button class="act" data-act="'+i+'" aria-pressed="false">'+a[0]+'</button>').join('');
+$$('[data-act]').forEach(b=>b.onclick=()=>{const a=ACTS[+b.dataset.act];
+ $$('.src').forEach(s=>s.classList.remove('hot'));$('#src-'+a[1]).classList.add('hot');
+ $$('[data-act]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#trace-note').textContent='Source highlighted in the transcript — every extraction traces to its sentence.'});
+const share={};let total=0;LINES.forEach(l=>{const n=l[1].trim().split(/\s+/).length;share[l[0]]=(share[l[0]]||0)+n;total+=n});
+$('#chart').innerHTML=Object.entries(share).sort((a,b)=>b[1]-a[1]).map(e=>'<div class="bar-row"><span>'+e[0]+'</span><div class="bar-track"><div class="bar" style="width:'+Math.round(e[1]/total*100)+'%"></div></div><b class="metric">'+e[1]+' words</b></div>').join('');
+$('#chart-note').textContent='Word share counted directly from the '+total+'-word sample transcript above — who talked most is not always who owns the actions.';
+function wi(){const w=+$('#wi').value;$('#wi-v').textContent=w+'%';
+ const v=Math.max(0.35,1-0.016*w);
+ $('#wi-out').textContent=v.toFixed(2);
+ $('#wi-note').textContent=w===0?'Measured point: clean synthetic, F1 1.00.':'Illustrative degradation — extraction under ASR noise was not measured at this rate.'}
+$('#wi').addEventListener('input',wi);wi();
+
+</script></body></html>

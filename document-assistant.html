@@ -1,0 +1,127 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHER — Every answer should come with evidence | Asjath Ahamed</title><meta name="description" content="Cited document assistant: BM25 + TF-IDF extractive answers with refusal when evidence is missing. Recall@5 100% on a 30-question authored golden set.">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+:root{--accent:#D6B477;--accent2:#789BFF}
+.kicker{color:var(--accent)} .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07101f}
+.badge{color:var(--accent)} th{color:var(--accent)}
+.phero{min-height:82vh}
+.visual{position:relative;border-radius:28px;min-height:360px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,#081225,#131925);box-shadow:0 30px 80px #0009;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;color:#eaf6ff}
+[data-theme=light] .visual{color:#eaf6ff}
+.visual .vlabel{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.visual .vbig{font-family:Manrope;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.demo-grid label{display:block;margin:12px 0;color:var(--muted);font-weight:600}
+input[type=range]{width:100%} input[type=text],select{font:inherit}
+.tablewrap{overflow-x:auto;margin:16px 0} table{border-collapse:collapse;width:100%;min-width:620px} th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+details.card{margin:16px 0} summary{cursor:pointer;font-weight:700}
+.bar-btn{display:grid;grid-template-columns:minmax(140px,220px) 1fr 84px;gap:14px;align-items:center;width:100%;text-align:left;margin:12px 0;background:none;border:0;padding:6px;border-radius:12px}
+.bar-btn span{color:var(--muted);font-size:14px}.bar-btn b{font-family:"JetBrains Mono",monospace;font-size:14px;text-align:right}
+.bar-track{height:22px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:999px;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s ease}
+.bar-btn[aria-pressed=true]{outline:2px solid var(--accent)}
+.decision{font-family:Manrope;font-weight:800;font-size:clamp(30px,4vw,44px);color:var(--accent);line-height:1.1}
+.src{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--bg2);transition:.3s}
+.src.hl{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.cite{color:var(--accent);font-weight:800;background:none;border:0;padding:0 2px;cursor:pointer}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--bg2)}
+.step .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#07101f;font-weight:800}
+.step.done{border-color:var(--green)} .step.blocked{border-color:var(--red)}
+.meter{height:18px;border-radius:999px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.visual{min-height:260px}.bar-btn{grid-template-columns:1fr 76px}.bar-btn span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.sig,.sig *{animation:none!important;transition:none!important}}
+.doclines{position:absolute;inset:36px 32px auto;display:grid;gap:12px}.doclines i{display:block;height:12px;border-radius:6px;background:#ffffff2b}.doclines i:nth-child(2){width:72%}.doclines i:nth-child(3){width:86%;background:color-mix(in srgb,var(--accent) 75%,transparent);animation:pulse 2.6s ease-in-out infinite}.doclines i:nth-child(4){width:58%}.beam{position:absolute;left:32px;right:32px;top:118px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:beam 3.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}@keyframes beam{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(46px);opacity:1}}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Back to homepage"><svg class="monogram" viewBox="0 0 48 48" role="img" aria-label="AA monogram"><defs><linearGradient id="aa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#789BFF"/><stop offset=".55" stop-color="#A78BFA"/><stop offset="1" stop-color="#58D9F9"/></linearGradient></defs><path d="M6 40 L20 8 L27 24 L20 40 Z" fill="none" stroke="url(#aa-g)" stroke-width="3.2" stroke-linejoin="round"/><path d="M21 40 L35 8 L42 40 L35 40 L31.5 30 L26 30" fill="none" stroke="url(#aa-g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><circle cx="24" cy="24" r="3" fill="#58D9F9"/></svg><span class="logo-text">Asjath Ahamed</span></a>
+<nav aria-label="Main"><a href="index.html">← Home</a><a href="index.html#projects">Projects</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="navtools"><label class="sr" for="mode">Audience mode</label><select id="mode" aria-label="Audience mode"><option value="explore">Explore</option><option value="recruiter">Recruiter</option><option value="engineer">Engineer</option></select>
+<button id="theme" aria-label="Toggle light theme">◐</button><a class="gh" href="https://github.com/asjath44" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero phero"><div>
+<p class="pill"><span class="dot"></span> AETHER · Enterprise Document Assistant</p>
+<h1>Every answer should come with <span class="grad">evidence.</span></h1><p class="sub">Ask a policy question and get an answer copied from the source passage — with a citation you can click. If the documents do not contain the answer, it refuses instead of guessing.</p>
+<p class="mode-note" data-mode-text></p>
+<div class="cta"><a class="btn primary" href="#demo">Try the recorded example</a><a class="btn" href="https://github.com/asjath44/enterprise-rag-knowledge-assistant" target="_blank" rel="noopener">Public code on GitHub ↗</a></div>
+<p><span class="badge">LEVEL 2 · RECORDED EXAMPLE</span><span class="badge">LEVEL 3 · SIMULATION BELOW</span><span class="badge">LEVEL 5 · RUNS LOCALLY</span><span class="badge">PUBLIC CODE</span></p>
+<div class="stats"><div><b>100%</b><span>Recall@5 (n=30)</span></div><div><b>100%</b><span>citation accuracy</span></div><div><b>83.3%</b><span>refusal accuracy</span></div><div><b>18</b><span>tests</span></div></div>
+</div><div class="visual sig" aria-hidden="true"><div class="doclines"><i></i><i></i><i></i><i></i></div><div class="beam"></div><span class="vlabel">SOURCE PASSAGE → CITED ANSWER</span><span class="vbig">“Refunds within 30 days…” [1]</span><span>No source, no answer.</span></div></section>
+
+<section class="section"><p class="kicker">Real-world story</p><h2>The policy nobody can find</h2><p class="lead">A customer asks for a refund on day 34. The agent searches three PDFs, finds two different answers, and guesses. A fluent AI guess would be worse — confident, polished, and wrong.</p><p>AETHER is deliberately <b>extractive</b>: it retrieves passages with BM25 + TF-IDF, answers only from what it found, attaches a citation to the exact chunk, and <b>refuses</b> when retrieval confidence is too low. The refusal is a feature, not a failure mode.</p></section>
+
+<section class="section" id="demo"><p class="kicker">Interactive demonstration · Level 2 recorded example + Level 3 simulation</p><h2>Ask the sample policy</h2>
+<p class="lead">This page does <b>not</b> run live retrieval. The two outcomes below replay the system’s recorded behaviour on a synthetic sample policy (Level 2), and clicking a citation highlights its source (Level 3 simulation of the interface). The real system runs locally from the public repo (Level 5).</p>
+<div class="choices" role="group" aria-label="Choose a question">
+<button data-q="refund" aria-pressed="true">“How many days do I have to request a refund?”</button>
+<button data-q="unanswerable" aria-pressed="false">“What will the share price be tomorrow?”</button>
+<button id="q-reset">Reset</button></div>
+<div class="demo-grid"><div class="card" aria-live="polite"><p class="kicker">Answer</p><div id="aether-answer"></div></div>
+<div class="card"><p class="kicker">Synthetic sample documents (illustrative)</p>
+<div class="src" id="src-1"><b>[1] Refund Policy §2</b><p>Customers may request a refund within <b>30 days</b> of delivery, provided the item is in its original condition. Approved refunds are paid to the original payment method within 5–7 business days.</p></div>
+<div class="src" id="src-2"><b>[2] Shipping Policy §1</b><p>Standard delivery takes 3–5 business days. Express delivery is available in selected cities for an additional fee.</p></div>
+<p class="note">Sample text written for this page, matching the kind of authored synthetic documents used in evaluation — not a real company policy.</p></div></div></section>
+
+<section class="section"><p class="kicker">Result explanation</p><h2>Three levels</h2>
+<div class="choices" role="group" aria-label="Explanation level"><button data-level="simple" aria-pressed="true">Simple</button><button data-level="technical" aria-pressed="false">Technical</button><button data-level="advanced" aria-pressed="false">Advanced</button></div>
+<div class="card" id="explain" aria-live="polite"></div></section>
+
+<section class="section"><p class="kicker">Interactive graph</p><h2>Perfect retrieval, imperfect refusal</h2><p class="lead">Authored golden set, n=30 questions over 8 synthetic documents (39 chunks). Tap a bar. 100% on a set this small is a starting point, not proof.</p>
+<div class="card"><button class="bar-btn" data-bar aria-pressed="true" data-note="Recall@5 100%: the correct passage was in the top 5 retrieved chunks for all 30 golden questions."><span>Recall@5</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><b>100%</b></button><button class="bar-btn" data-bar aria-pressed="false" data-note="Citation accuracy 100%: every cited chunk actually supported the answer given."><span>Citation accuracy</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><b>100%</b></button><button class="bar-btn" data-bar aria-pressed="false" data-note="Refusal accuracy 83.3%: about 1 in 6 unanswerable questions was not refused. This is the weakest number — and the most important one for trust."><span>Refusal accuracy</span><span class="bar-track"><span class="bar-fill" style="width:83.3%"></span></span><b>83.3%</b></button><p class="note" id="chart-note" aria-live="polite"></p></div>
+<details class="card"><summary>Chart data as a table (accessible alternative)</summary><div class="tablewrap"><table><thead><tr><th>Metric</th><th>Score</th><th>Set</th></tr></thead><tbody><tr><td>Recall@5</td><td>100%</td><td>n=30 golden questions</td></tr><tr><td>Citation accuracy</td><td>100%</td><td>n=30 golden questions</td></tr><tr><td>Refusal accuracy</td><td>83.3%</td><td>Unanswerable subset of golden set</td></tr></tbody></table></div></details></section>
+
+<section class="section"><p class="kicker">What-if</p><h2>What if the evidence is removed?</h2><p><span class="badge">LEVEL 3 · SIMULATION</span> Illustrative threshold behaviour — not a live model run. Drag the retrieval-confidence slider: below the refusal threshold, the same refund question must be refused.</p>
+<div class="demo-grid"><div class="card"><label>Retrieval confidence <b id="conf-v">0.82</b><input id="conf" type="range" min="0" max="100" value="82" aria-label="Retrieval confidence"></label><p class="note">Illustrative threshold: 0.35. The real threshold is tuned on the golden set.</p></div>
+<div class="card" aria-live="polite"><p class="kicker">Simulated outcome</p><div class="decision" id="conf-out">ANSWER WITH CITATION</div><p class="note" id="conf-note"></p></div></div></section>
+
+<section class="section"><p class="kicker">How it works</p><h2>Under the hood</h2>
+<div class="lifecycle"><span>Documents chunked</span><span>BM25 + TF-IDF retrieval</span><span>Confidence check</span><span>Extractive cited answer</span><span>Or honest refusal</span></div>
+<div class="grid3"><article class="card"><h3>Why extractive?</h3><p>Quoting the source makes every claim checkable. A generative rewrite can drift from the passage; an extract cannot invent a 45-day refund window.</p></article><article class="card"><h3>Why hybrid retrieval?</h3><p>BM25 handles exact terms (policy names, numbers); TF-IDF adds term-weighting. Together they are fast, CPU-only, and easy to debug — no embedding service needed.</p></article><article class="card"><h3>Why refuse?</h3><p>In policy Q&amp;A, a wrong answer costs money and trust. “Not in the documents” routes the human to the right team instead.</p></article></div></section>
+
+<section class="section"><p class="kicker">Engineering decisions</p><h2>Choices, and why</h2>
+<div class="grid3"><article class="card"><h3>No neural embeddings (yet)</h3><p>Deliberate: establish a measurable keyword baseline first. Embeddings are the upgrade path, judged against these same golden metrics.</p></article><article class="card"><h3>Citation per answer</h3><p>The citation is part of the answer contract, evaluated separately (100%) — not decoration added afterwards.</p></article><article class="card"><h3>Small authored corpus</h3><p>8 synthetic documents keep the demo safe and reproducible. The cost: generalisation to real, messy documents is unconfirmed, and stated as such.</p></article></div></section>
+
+<section class="section"><p class="kicker">The Failure Lab</p><h2>Where this fails</h2>
+<div class="grid3"><article class="card"><h3>Refusal misses</h3><p>83.3% refusal accuracy: some unanswerable questions still produce an answer from a weakly related chunk. Fix direction: stricter threshold + answerability classifier, re-measured on a larger set.</p></article><article class="card"><h3>Paraphrase blindness</h3><p>Keyword retrieval can miss “money back” for “refund”. Synonym expansion or embeddings would help — unproven until evaluated.</p></article><article class="card"><h3>Ceiling effect</h3><p>100% Recall@5 on n=30 authored questions likely overstates real-world retrieval. A larger, independently written question set is the honest next test.</p></article></div>
+<p class="limit">Limits: synthetic authored documents and questions; no real company corpus, no live deployment, no neural embeddings. Scores describe this evaluation set only.</p></section>
+
+<section class="section"><p class="kicker">Evaluation</p><h2>Evidence, with baselines</h2>
+<div class="tablewrap"><table><thead><tr><th>Dataset</th><th>Split / evaluation set</th><th>Baseline</th><th>System</th><th>Metrics</th></tr></thead><tbody><tr><td>8 authored synthetic documents, 39 chunks</td><td>Golden set: 30 authored questions (answerable + unanswerable)</td><td>Keyword retrieval baseline — separate baseline score not reported in audit; hybrid is the evaluated system</td><td>BM25 + TF-IDF, extractive, refusal threshold</td><td>Recall@5 100% · Citation 100% · Refusal 83.3% · 18 tests</td></tr></tbody></table></div>
+<p>The honest reading: retrieval and citation are perfect <i>on this small authored set</i>; refusal is not. That gap is exactly what a bigger, independently authored evaluation should attack next.</p>
+<h3>My contribution &amp; reproducibility</h3><p>Built end-to-end as a portfolio project: chunking, hybrid retrieval, cited extractive answering, refusal logic, FastAPI (<code>/ask</code>, <code>/documents</code>) + Streamlit, Docker, CI, 18 tests.</p><p><span class="badge">LEVEL 5 · RUNS LOCALLY</span> Public code: <a href="https://github.com/asjath44/enterprise-rag-knowledge-assistant" target="_blank" rel="noopener">github.com/asjath44/enterprise-rag-knowledge-assistant ↗</a>. Sample documents only — never point a public demo at real internal policies.</p></section>
+
+<section class="section closing"><p class="kicker">Next project</p><h2>When will your parcel really arrive?</h2><p>Next: ParcelPulse — delivery dates predicted from real Olist orders, with an honest arrival window.</p>
+<div class="cta center"><a class="btn primary" href="delivery-time.html">Next: ParcelPulse →</a><a class="btn" href="index.html#projects">All 12 projects</a></div></section>
+</main>
+<footer>Asjath Ahamed · AETHER · Recorded example and simulation are labelled; the real system runs locally from public code</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}
+$('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light';try{localStorage.theme=h.dataset.theme}catch(e){}};
+const modes={explore:'Explore mode: simple words first — answer, citation, or an honest refusal.',recruiter:'Recruiter mode: Recall@5 100%, citation 100%, refusal 83.3% on n=30 authored golden questions; public code, 18 tests.',engineer:'Engineer mode: BM25 + TF-IDF hybrid retrieval, extractive answering, confidence-based refusal — no neural embeddings yet.'};
+const modeSel=$('#mode');try{modeSel.value=localStorage.mode||'explore'}catch(e){}
+const setMode=()=>{$$('[data-mode-text]').forEach(e=>e.textContent=modes[modeSel.value]||modes.explore);try{localStorage.mode=modeSel.value}catch(e){}};
+modeSel.onchange=setMode;setMode();
+const levels={simple:'<h3>Simple</h3><p>It is a librarian, not a storyteller. It finds the right page, quotes it, and shows you the page number. If the book does not contain your answer, it says so.</p>',technical:'<h3>Technical</h3><p>Documents are chunked (39 chunks from 8 synthetic documents). A BM25 + TF-IDF hybrid ranks chunks for the question; the top passages ground an extractive answer with per-claim citations. If the best retrieval score is below threshold, the system refuses.</p>',advanced:'<h3>Advanced</h3><p>Recall@5 and citation accuracy are both 100% on a small authored golden set (n=30) — that ceiling says more about the set than about production readiness. Refusal accuracy 83.3% means roughly 1 in 6 unanswerable questions still gets an answer attempt; threshold tuning trades that against refusing answerable questions. Keyword retrieval will miss paraphrases that neural embeddings would catch — that is the main upgrade path, and it must be re-evaluated, not assumed better.</p>'};
+const showLevel=k=>{$('#explain').innerHTML=levels[k];$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===k))};
+$$('[data-level]').forEach(b=>b.onclick=()=>showLevel(b.dataset.level));showLevel('simple');
+const barBtns=$$('[data-bar]');
+const showBar=b=>{barBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#chart-note').textContent=b.dataset.note};
+barBtns.forEach(b=>b.onclick=()=>showBar(b));if(barBtns[0])showBar(barBtns[0]);
+
+const answers={
+refund:'<p>You may request a refund within <b>30 days of delivery</b>, if the item is in its original condition. <button class="cite" data-cite="src-1" aria-label="Show source 1">[1]</button></p><p>Approved refunds go to the original payment method within 5–7 business days. <button class="cite" data-cite="src-1" aria-label="Show source 1">[1]</button></p><p class="note">Click a citation to highlight the exact source passage.</p>',
+unanswerable:'<div class="decision">REFUSED</div><p>“I can’t answer that from the available documents. The sample policies contain no information about share prices.”</p><p class="note">No citation is offered, because no source supports an answer. Refusal accuracy on the golden set: 83.3% — good, not perfect.</p>'};
+function showQ(k){$('#aether-answer').innerHTML=answers[k];$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));$$('.src').forEach(s=>s.classList.remove('hl'));
+$$('[data-cite]').forEach(c=>c.onclick=()=>{$$('.src').forEach(s=>s.classList.toggle('hl',s.id===c.dataset.cite))})}
+$$('[data-q]').forEach(b=>b.onclick=()=>showQ(b.dataset.q));
+$('#q-reset').onclick=()=>showQ('refund');showQ('refund');
+const conf=$('#conf');
+function confUpdate(){const v=conf.value/100;$('#conf-v').textContent=v.toFixed(2);const ok=v>=0.35;
+$('#conf-out').textContent=ok?'ANSWER WITH CITATION':'REFUSE — NOT ENOUGH EVIDENCE';
+$('#conf-note').textContent=ok?'Confidence above the illustrative 0.35 threshold: answer from the retrieved passage and cite it.':'Confidence below threshold: the honest output is a refusal, even though a weakly related chunk exists.'}
+conf.oninput=confUpdate;confUpdate();
+
+</script></body></html>
