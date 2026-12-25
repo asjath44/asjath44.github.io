@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Detection Walkthrough — Asjath Ahamed</title>
+<meta name="description" content="Fast recorded walkthrough of three fictional fraud-detection scenarios by Asjath Ahamed.">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#111c30;--line:#24365a;--text:#eef3ff;--muted:#a9b8d6;--accent:#5eead4;--bad:#fda4af;--good:#86efac}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:32px 18px 56px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 6px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--accent);font-size:13px;margin:10px 0 22px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button[aria-pressed="true"]{background:#123332;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.approve{color:var(--good);font-weight:700}.block{color:var(--bad);font-weight:700}
+.muted{color:var(--muted)}a{color:var(--accent)}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>🛡️ Fraud Detection Walkthrough</h1>
+<p class="sub">Fictional transactions only. Not a live payment system.</p>
+<span class="badge">Recorded walkthrough · opens instantly · no account needed</span>
+<p>Choose a fixed example to see the model's decisions, recorded from the live demo.</p>
+<div class="buttons" role="group" aria-label="Scenarios">
+<button data-s="normal" aria-pressed="true">Normal payment</button>
+<button data-s="takeover" aria-pressed="false">Possible account takeover</button>
+<button data-s="testing" aria-pressed="false">Possible card testing</button>
+</div>
+<section class="card" id="out" aria-live="polite"></section>
+<footer>
+<p>These are rule-based flags, not proof of what caused the model decision.</p>
+<p><a href="https://github.com/asjath44/real-time-fraud-detection/blob/main/reports/REAL_DATA_BENCHMARK.md">Read the separate public-data benchmark</a> ·
+<a href="https://github.com/asjath44/real-time-fraud-detection">Project repository</a> ·
+<a href="https://asjath44-fraud-walkthrough.streamlit.app/">Live Streamlit version</a> (free server may take a while to wake) ·
+<a href="https://asjath44.github.io/">Portfolio</a></p>
+</footer>
+</main>
+<script>
+const S={
+normal:{title:"Normal payment",note:"One routine payment.",compare:false,
+rows:[["Approve"]],signals:["No rule flags"]},
+takeover:{title:"Possible account takeover",note:"A familiar pattern changes on the second payment.",compare:false,
+rows:[["Approve"],["Block"]],
+signals:["No rule flags","Merchant category is unusual for this account, Unusual time, Much larger than usual"]},
+testing:{title:"Possible card testing",note:"Both columns replay the same fictional payments. Only access to earlier payments changes.",compare:true,
+rows:[["Approve","Approve"],["Approve","Approve"],["Approve","Approve"],["Block","Approve"],["Block","Approve"]],
+signals:["Unusual time","Unusual time","Unusual time, Recent repeated activity","Recent repeated activity, Unusual time","Recent repeated activity, Unusual time"]}
+};
+const out=document.getElementById("out");
+function show(key){
+  document.querySelectorAll("button[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===key?"true":"false"));
+  const s=S[key];
+  const head=s.compare?"<tr><th>Event</th><th>With history</th><th>In isolation</th></tr>":"<tr><th>Event</th><th>Decision</th></tr>";
+  const rows=s.rows.map((r,i)=>"<tr><td>"+(i+1)+"</td>"+r.map(d=>'<td class="'+d.toLowerCase()+'">'+d+"</td>").join("")+"</tr>").join("");
+  const sig=s.signals.map((x,i)=>"<p>Event "+(i+1)+": "+x+"</p>").join("");
+  out.innerHTML="<h2>"+s.title+"</h2><p class='muted'>"+s.note+"</p><table>"+head+rows+"</table><h3>Observed signals</h3>"+sig;
+}
+document.querySelectorAll("button[data-s]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.s)));
+show("normal");
+</script>
+</body>
+</html>
