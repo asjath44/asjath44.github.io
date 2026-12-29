@@ -1,5 +1,5 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AETHER — Every answer should come with evidence | Asjath Ahamed</title><meta name="description" content="Cited document assistant: BM25 + TF-IDF extractive answers with refusal when evidence is missing. Recall@5 100% on a 30-question authored golden set.">
+<title>AETHER — Every answer should come with evidence | Asjath Ahamed</title><meta name="description" content="Cited document assistant: BM25 + TF-IDF extractive answers with refusal when evidence is missing. Recall@5 24/24 answerable of 30 authored questions (6 unanswerable).">
 <script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><style>
@@ -47,7 +47,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:.92em}
 <p class="mode-note" data-mode-text></p>
 <div class="cta"><a class="btn primary" href="#demo">Try the recorded example</a><a class="btn" href="https://github.com/asjath44/enterprise-rag-knowledge-assistant" target="_blank" rel="noopener">Public code on GitHub ↗</a></div>
 <p><span class="badge">LEVEL 2 · RECORDED EXAMPLE</span><span class="badge">LEVEL 3 · SIMULATION BELOW</span><span class="badge">LEVEL 5 · RUNS LOCALLY</span><span class="badge">PUBLIC CODE</span></p>
-<div class="stats"><div><b>100%</b><span>Recall@5 (n=30)</span></div><div><b>100%</b><span>citation accuracy</span></div><div><b>83.3%</b><span>refusal accuracy</span></div><div><b>18</b><span>tests</span></div></div>
+<div class="stats"><div><b>24/24</b><span>Recall@5 answerable</span></div><div><b>100%</b><span>citation accuracy</span></div><div><b>83.3%</b><span>refusal accuracy</span></div><div><b>18</b><span>tests</span></div></div>
 </div><div class="visual sig" aria-hidden="true"><div class="doclines"><i></i><i></i><i></i><i></i></div><div class="beam"></div><span class="vlabel">SOURCE PASSAGE → CITED ANSWER</span><span class="vbig">“Refunds within 30 days…” [1]</span><span>No source, no answer.</span></div></section>
 
 <section class="section"><p class="kicker">Real-world story</p><h2>The policy nobody can find</h2><p class="lead">A customer asks for a refund on day 34. The agent searches three PDFs, finds two different answers, and guesses. A fluent AI guess would be worse — confident, polished, and wrong.</p><p>AETHER is deliberately <b>extractive</b>: it retrieves passages with BM25 + TF-IDF, answers only from what it found, attaches a citation to the exact chunk, and <b>refuses</b> when retrieval confidence is too low. The refusal is a feature, not a failure mode.</p></section>
